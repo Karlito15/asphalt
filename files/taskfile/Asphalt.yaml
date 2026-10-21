@@ -52,13 +52,13 @@ tasks:
             - "{{.SYMFONY_CONSOLE}} asphalt:csv:garage:status import"               # XXXXXXXXX
             - "{{.SYMFONY_CONSOLE}} asphalt:csv:garage:status:control import"       # XXXXXXXXX
             - "{{.SYMFONY_CONSOLE}} asphalt:csv:garage:upgrade import"              # XXXXXXXXX
-#            - "{{.SYMFONY_CONSOLE}} asphalt:csv:migration import"                  # Import Datas
+            - "{{.SYMFONY_CONSOLE}} asphalt:csv:migration import"                  # Import Datas
         ignore_error: true
         platforms: [windows/amd64]
     export:
         desc: "Export from Database to CSV Files"
         cmds:
-#            - Task A9:cron                                                          # Task CRON
+            # - Task A9:cron                                                          # Task CRON
             - "{{.SYMFONY_CONSOLE}} asphalt:csv:inventory export"                   # Inventory
             - "{{.SYMFONY_CONSOLE}} asphalt:csv:mission:type export"                # XXXXXXXXX
             - "{{.SYMFONY_CONSOLE}} asphalt:csv:mission:task export"                # XXXXXXXXX
@@ -88,7 +88,7 @@ tasks:
             - "{{.SYMFONY_CONSOLE}} asphalt:csv:garage:status export"               # XXXXXXXXX
             - "{{.SYMFONY_CONSOLE}} asphalt:csv:garage:status:control export"       # XXXXXXXXX
             - "{{.SYMFONY_CONSOLE}} asphalt:csv:garage:upgrade export"              # XXXXXXXXX
-#            - "{{.SYMFONY_CONSOLE}} asphalt:csv:migration export"                  # Export Datas
+            # - "{{.SYMFONY_CONSOLE}} asphalt:csv:migration export"                  # Export Datas
         ignore_error: true
         platforms: [windows/amd64]
     cron:
@@ -103,11 +103,11 @@ tasks:
         desc: "Initialize Project"
         cmds:
             - "clear"
-            # - Task Dev:cache
+            - Task Dev:cache
             - Task Dev:database
             - Task A9:import
-            # - Task Dev:launch
-            # - "rm -rf public/cache/"
+            - Task Dev:launch
+            - "rm -rf public/cache/"
         ignore_error: false
         platforms: [windows/amd64]
     truncate:

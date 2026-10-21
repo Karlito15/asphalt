@@ -29,6 +29,16 @@ return [
         'version' => '2.11.8',
     ],
     'htmx.org' => [
-        'version' => '2.0.10',
+        'version' => '2.0.11',
+    ],
+    'nouislider' => [
+        'version' => '15.8.1',
+    ],
+    'nouislider/dist/nouislider.min.css' => [
+        'version' => '15.8.1',
+        'type' => 'css',
+    ],
+    'sweetalert2' => [
+        'version' => '11.26.25',
     ],
 ];

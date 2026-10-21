@@ -13,7 +13,7 @@
                     class="text-decoration-none {{ _self.color(item) }}"
                     target="_blank"
                 >
-                    {{ item.brand }}
+                    {{ item.brand|trim }}
                 </a>
             </td>
             <td class="my-0 py-0 align-middle text-start">
@@ -22,7 +22,7 @@
                     class="text-decoration-none {{ _self.color(item) }}"
                     target="_blank"
                 >
-                    {{ item.model }}
+                    {{ item.model|trim }}
                 </a>
             </td>
             <td class="my-0 py-0 align-middle text-center"><twig:TableBoolean value="{{ item.status_unblock|default(false) }}" /></td>

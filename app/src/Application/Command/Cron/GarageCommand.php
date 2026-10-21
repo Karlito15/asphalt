@@ -24,7 +24,7 @@ use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
 #[AsCommand(
     name: 'asphalt:cron:garage',
-    description: 'Mets à jour la Voiture',
+    description: 'Mets à jour les Voitures',
     aliases: ['asphalt-cron-garage'],
     hidden: false,
 )]
@@ -34,7 +34,7 @@ class GarageCommand extends Command
 
     protected static string $title    = '::::: Cron Garage :::::';
 
-    protected static string $help     = 'Mets à jour la Voiture';
+    protected static string $help     = 'Mets à jour les Voitures';
 
     public function __construct(
         private readonly ContainerInterface         $container,

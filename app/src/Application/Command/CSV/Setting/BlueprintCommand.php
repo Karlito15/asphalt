@@ -87,7 +87,6 @@ class BlueprintCommand extends Command
         $io         = new SymfonyStyle($input, $output);
         $choice     = $input->getArgument('choice');
         $database   = $this->parameter->get(static::$database);
-//        $logger     = $this->logger;
         $result     = false;
 
         ### Find Last Directory
