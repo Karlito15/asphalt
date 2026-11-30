@@ -9,6 +9,8 @@ use App\Infrastructure\Abstract\Form\AbstractForm;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\FormEvent;
+use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class GarageBlueprintType extends AbstractForm
@@ -42,7 +44,7 @@ class GarageBlueprintType extends AbstractForm
                 'label'      => self::star(4),
                 'label_attr' => self::labelClass(),
                 'label_html' => true,
-                'required'   => false,
+                'required'   => true,
             ])
             ->add('star5', IntegerType::class, [
                 'attr'       => self::attrClassPrivate(),
@@ -58,6 +60,27 @@ class GarageBlueprintType extends AbstractForm
                 'label_html' => true,
                 'required'   => false,
             ])
+
+            ->addEventListener(FormEvents::PRE_SET_DATA, function (FormEvent $event): void {
+                $form = $event->getForm();
+                $data = $event->getData();
+                $stars = $data->getGarage()->getStars();
+
+                if ($stars === 3) {
+                    $form->remove('star4');
+                    $form->remove('star5');
+                    $form->remove('star6');
+                }
+
+                if ($stars === 4) {
+                    $form->remove('star5');
+                    $form->remove('star6');
+                }
+
+                if ($stars === 5) {
+                    $form->remove('star6');
+                }
+            })
         ;
     }
 

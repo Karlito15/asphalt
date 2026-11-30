@@ -53,7 +53,6 @@
         "symfony/string": "8.1.*",
         "symfony/translation": "8.1.*",
         "symfony/twig-bundle": "8.1.*",
-        "symfony/ux-turbo": "^3.8",
         "symfony/ux-twig-component": "^3.8",
         "symfony/validator": "8.1.*",
         "symfony/web-link": "8.1.*",

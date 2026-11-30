@@ -57,14 +57,6 @@ final class DashboardController extends AbstractBaseController
             'controller_name'   => $title,
             'current_page'      => $request->attributes->get('_route'),
             'theme'             => 'dark',
-            ### Forms
-            'credit'            => $inventory->findBySlug('credits'),
-            'token'             => $inventory->findBySlug('tokens'),
-            'epic'              => $inventory->findBySlug('epics'),
-            'overlock'          => $inventory->findBySlug('overlocks'),
-            'jokers'            => $inventory->findByCategory('joker'),
-            'rares'             => $inventory->findByCategory('rare'),
-            'commons'           => $inventory->findByCategory('common'),
             ### Stats
             'alls'              => $statistical->findOneBy(['slug' => 'garage-alls']),
             'blocks'            => $statistical->findOneBy(['slug' => 'garage-blocks']),

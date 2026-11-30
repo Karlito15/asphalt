@@ -2,38 +2,38 @@
 {% from "@App/themes/gian/contents/garage/_macros.html.twig" import TextColor %}
 {% set TextColor = TextColor(entity.status)|u.toString|trim %}
 
-    {% from "@App/themes/gian/contents/garage/_macros.html.twig" import Stars, Class %}
+{% from "@App/themes/gian/contents/garage/_macros.html.twig" import Stars, Class %}
 
-    <header class="app-header px-3">
-        <div class="d-flex align-items-center">
-            {# Car Name #}
-            <h1 class="py-1 px-3 fw-bolder {{ TextColor|default('title-premium') }}">
-                {{ controller_name|trim }}
-            </h1>
-            {# Class Badge #}
-            <twig:TemplateClass
-                letter="{{ entity.settingClass.value }}"
-                entity="{{ entity }}"
-            />
-            {# Stars #}
-            <twig:TemplateStars
-                star="{{ entity.stars }}"
-                entity="{{ entity }}"
-            />
-            {# Buttons #}
-            <span class="btn-group" role="button" aria-label="Mode Button">
-                <a
-                    href="{{ path('app.garage.read', {'id': entity.id, 'slug': entity.slug}) }}"
-                    class="btn btn-outline-warning{% if app.current_route === 'app.garage.read' %} active{% endif %}"
-                >
-                    View Mode
-                </a>
-                <a
-                    href="{{ path('app.garage.update', {'id': entity.id, 'slug': entity.slug}) }}"
-                    class="btn btn-outline-primary{% if app.current_route === 'app.garage.update' %} active{% endif %}"
-                >
-                    Edit Mode
-                </a>
-            </span>
-        </div>
-    </header>
+<header class="app-header px-3">
+    <div class="d-flex align-items-center">
+        {# Car Name #}
+        <h1 class="py-1 px-3 fw-bolder {{ TextColor|default('title-premium') }}">
+            {{ controller_name|trim }}
+        </h1>
+        {# Class Badge #}
+        <twig:TemplateClass
+            letter="{{ entity.settingClass.value }}"
+            entity="{{ entity }}"
+        />
+        {# Stars #}
+        <twig:TemplateStars
+            star="{{ entity.stars }}"
+            entity="{{ entity }}"
+        />
+        {# Buttons #}
+        <span class="btn-group" role="button" aria-label="Mode Button">
+            <a
+                href="{{ path('app.garage.read', {'id': entity.id, 'slug': entity.slug}) }}"
+                class="btn btn-outline-warning{% if app.current_route === 'app.garage.read' %} active{% endif %}"
+            >
+                View Mode
+            </a>
+            <a
+                href="{{ path('app.garage.update', {'id': entity.id, 'slug': entity.slug}) }}"
+                class="btn btn-outline-primary{% if app.current_route === 'app.garage.update' %} active{% endif %}"
+            >
+                Edit Mode
+            </a>
+        </span>
+    </div>
+</header>

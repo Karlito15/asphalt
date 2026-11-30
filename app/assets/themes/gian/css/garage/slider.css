@@ -2,33 +2,42 @@
 
 .slider-wrapper {
     margin-bottom: calc(var(--ten) * 2.6);
-    padding: 0.5rem 0.5rem 1rem;
+    padding: 0 0.5rem 0.75rem;
 }
-/* Barre after */
+
+/* Piste */
+.noUi-target.noUi-horizontal {
+    height: 4px !important;
+}
+
+/*Piste after */
 .box-body .slider-wrapper .noUi-target {
-    height: 8px;
-    background: var(--red-950);
+    background-color: var(--red-950) !important;
 }
 
-/* Barre before */
+/*Piste before */
 .box-body .slider-wrapper .noUi-connect {
-    background-color: var(--green-700);
+    background-color: var(--green-700) !important;
 }
 
-/* Boite */
+/* Poignée */
 .noUi-handle {
-    width: 32px !important;
-    height: 28px !important;
-    right: -12px !important;
-    top: -12px !important;
+    width: 14px !important;
+    height: 18px !important;
+    right: -7px !important;
+    top: -8px !important;
 }
-.noUi-handle::before, .noUi-handle::after {
-    display: none;
+.noUi-handle::before {
+    left: 4px !important;
+}
+.noUi-handle::after {
+    left: 7px !important;
 }
 .noUi-handle .noUi-touch-area {
     background-color: #B8975A !important;
 }
 
+/* Tooltip (le badge doré avec la valeur) */
 .noUi-handle .noUi-tooltip {
     padding: 2px !important;
     background-color: #B8975A !important;
@@ -37,9 +46,26 @@
     line-height: 1rem !important;
 }
 
+/* Graduations */
+.noUi-pips-horizontal {
+  height: 28px !important;
+  padding: 6px 0 !important;
+}
+.noUi-marker-horizontal.noUi-marker       {
+    height: 5px !important;
+}
+.noUi-marker-horizontal.noUi-marker-large {
+    height: 9px !important;
+}
+.noUi-value-horizontal {
+    font-size: var(--ten) !important;
+    padding-top: 2px !important;
+}
+
 /* Label */
 article .box-body .slider-wrapper label {
     display: block;
     color: var(--box-muted);
+    font-weight: 600 !important;
     text-align: right;
 }

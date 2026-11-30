@@ -34,7 +34,7 @@
     border-bottom: 1px solid color-mix(in srgb, var(--box-border-color) 45%, transparent);
     color: var(--box-muted);
     font-size: 0.9rem;
-    letter-spacing: 0.04em;
+    /*letter-spacing: 0.04em;*/
 }
 
 /* 2 cols */
@@ -72,13 +72,12 @@
 }
 
 #three-columns .box-header .box-name {
-    font-weight: 800;
-    letter-spacing: 0.05em;
+    font-family: "Poppins SemiBold", sans-serif;
 }
 #three-columns .box-header .box-desc {
     color: var(--box-muted);
-    font-size: calc(var(--ten) * 1.2);
-    font-weight: lighter;
+    font-size: calc(var(--ten) * 1.3);
+    font-weight: 400;
 }
 #three-columns .box-header .box-label {
     margin-left: auto;

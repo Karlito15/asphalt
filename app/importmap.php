@@ -26,7 +26,6 @@ return [
     'app' => ['path' => './assets/scripts/app.js', 'entrypoint' => true],
     '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],
     '@hotwired/stimulus' => ['version' => '3.2.2'],
-    '@hotwired/turbo' => ['version' => '8.0.23'],
     '@popperjs/core' => ['version' => '2.11.8'],
     'htmx.org' => ['version' => '2.0.11'],
     'nouislider' => ['version' => '15.8.1'],
