@@ -28,9 +28,9 @@ class GarageAppUpdateType extends AbstractForm
                 'attr'          => [
                     'autocomplete'  => 'off',
                     'class'         => self::attrClass(),
-                    'placeholder'   => 'form.model',
+                    'placeholder'   => 'text.model',
                 ],
-                'label'         => 'form.model',
+                'label'         => 'text.model',
                 'label_attr'    => self::labelClass(),
                 'required'      => true,
                 'trim'          => true,
@@ -41,9 +41,9 @@ class GarageAppUpdateType extends AbstractForm
                     'class'        => self::attrClass(),
                     'max'          => 13,
                     'min'          => 0,
-                    'placeholder'  => 'form.level',
+                    'placeholder'  => 'text.level',
                 ],
-                'label'         => 'form.level',
+                'label'         => 'text.level',
                 'label_attr'    => self::labelClass(),
                 'required'      => true,
                 'trim'          => true,
@@ -54,9 +54,9 @@ class GarageAppUpdateType extends AbstractForm
                     'class'        => self::attrClass(),
                     'max'          => 16,
                     'min'          => 0,
-                    'placeholder'  => 'form.epic',
+                    'placeholder'  => 'text.epic',
                 ],
-                'label'         => 'form.epic',
+                'label'         => 'text.epic',
                 'label_attr'    => self::labelClass(),
                 'required'      => true,
                 'trim'          => true,
@@ -67,9 +67,9 @@ class GarageAppUpdateType extends AbstractForm
                     'class'        => self::attrClass(),
                     'max'          => 24,
                     'min'          => 0,
-                    'placeholder'  => 'form.evo',
+                    'placeholder'  => 'text.evo',
                 ],
-                'label'         => 'form.evo',
+                'label'         => 'text.evo',
                 'label_attr'    => self::labelClass(),
                 'required'      => true,
                 'trim'          => true,
@@ -79,9 +79,9 @@ class GarageAppUpdateType extends AbstractForm
                     'autocomplete' => 'off',
                     'class'        => self::attrClass(),
                     'min'          => 0,
-                    'placeholder'  => 'form.game.update',
+                    'placeholder'  => 'text.game.update',
                 ],
-                'label'         => 'form.game.update',
+                'label'         => 'text.game.update',
                 'label_attr'    => self::labelClass(),
                 'required'      => true,
                 'trim'          => true,
@@ -96,9 +96,9 @@ class GarageAppUpdateType extends AbstractForm
                     'form.5' => 5,
                     'form.6' => 6,
                 ],
-                'label'         => 'form.stars',
+                'label'         => 'text.stars',
                 'label_attr'    => self::labelClass(),
-                'placeholder'   => 'form.stars',
+                'placeholder'   => 'text.stars',
                 'required'      => true,
                 'trim'          => true,
             ])
@@ -108,9 +108,9 @@ class GarageAppUpdateType extends AbstractForm
                     'class'        => self::attrClass(),
                     'max'          => 99,
                     'min'          => 0,
-                    'placeholder'  => 'form.order.class',
+                    'placeholder'  => 'text.order.class',
                 ],
-                'label'         => 'form.order.class',
+                'label'         => 'text.order.class',
                 'label_attr'    => self::labelClass(),
                 'required'      => true,
                 'trim'          => true,
@@ -122,9 +122,9 @@ class GarageAppUpdateType extends AbstractForm
                     'class' => self::attrClass(),
                 ],
                 'class'         => SettingBlueprint::class,
-                'label'         => 'form.blueprint',
+                'label'         => 'text.blueprint',
                 'label_attr'    => self::labelClass(),
-                'placeholder'   => 'form.blueprint',
+                'placeholder'   => 'text.blueprint',
                 'required'      => true,
                 'trim'          => true,
             ])
@@ -135,9 +135,9 @@ class GarageAppUpdateType extends AbstractForm
                 // 'autocomplete'  => true,
                 'choice_label'  => 'name',
                 'class'         => SettingBrand::class,
-                'label'         => 'form.brand',
+                'label'         => 'text.brand',
                 'label_attr'    => self::labelClass(),
-                'placeholder'   => 'form.brand',
+                'placeholder'   => 'text.brand',
                 'required'      => true,
                 'trim'          => true,
             ])
@@ -147,9 +147,9 @@ class GarageAppUpdateType extends AbstractForm
                 ],
                 'choice_label'  => 'value',
                 'class'         => SettingClass::class,
-                'label'         => 'form.class',
+                'label'         => 'text.class',
                 'label_attr'    => self::labelClass(),
-                'placeholder'   => 'form.class',
+                'placeholder'   => 'text.class',
                 'required'      => true,
                 'trim'          => true,
             ])
@@ -158,9 +158,9 @@ class GarageAppUpdateType extends AbstractForm
                     'class' => self::attrClass(),
                 ],
                 'class'         => SettingLevel::class,
-                'label'         => 'form.level',
+                'label'         => 'text.level',
                 'label_attr'    => self::labelClass(),
-                'placeholder'   => 'form.level',
+                'placeholder'   => 'text.level',
                 'required'      => true,
                 'trim'          => true,
             ])
@@ -169,9 +169,10 @@ class GarageAppUpdateType extends AbstractForm
                     'class' => self::attrClass(),
                 ],
                 'class'         => SettingUnitPrice::class,
-                'label'         => 'form.unit-price',
+                'choice_label'  => 'level01',
+                'label'         => 'text.unit-price',
                 'label_attr'    => self::labelClass(),
-                'placeholder'   => 'form.unit-price',
+                'placeholder'   => 'text.unit-price',
                 'required'      => true,
                 'trim'          => true,
             ])
@@ -184,20 +185,8 @@ class GarageAppUpdateType extends AbstractForm
             ->add('statMax', GarageStatMaxType::class)
             ->add('statMin', GarageStatMinType::class)
             ->add('status', GarageStatusType::class)
-            ->add('statusControl', GarageStatusControlType::class)
+//            ->add('statusControl', GarageStatusControlType::class)
             ->add('upgrade', GarageUpgradeType::class)
-
-            /*
-            ### Tags
-            ->add('settingTag', EntityType::class, [
-                'attr'          => [
-                    'class' => self::attrClass(),
-                ],
-                'class'         => SettingTag::class,
-                'multiple'      => true,
-                'expanded'      => true, // Checkbox
-            ])
-            */
         ;
     }
 
@@ -206,7 +195,7 @@ class GarageAppUpdateType extends AbstractForm
         $resolver->setDefaults([
             'data_class' => GarageApp::class,
             'allow_extra_fields' => true,
-            'translation_domain' => 'forms',//messages
+            'translation_domain' => 'messages',
         ]);
     }
 }

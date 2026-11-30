@@ -105,7 +105,7 @@ class SearchGarageAppType extends AbstractForm
             'csrf_protection'    => false,
             'data_class'         => GarageDTO::class,
             'method'             => 'GET',
-            'translation_domain' => 'forms',//messages
+            'translation_domain' => 'messages',
         ]);
     }
 }

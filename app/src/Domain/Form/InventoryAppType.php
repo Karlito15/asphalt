@@ -41,7 +41,7 @@ class InventoryAppType extends AbstractForm
         $resolver->setDefaults([
             'data_class' => InventoryApp::class,
             'allow_extra_fields' => false,
-            'translation_domain' => 'forms',//messages
+            'translation_domain' => 'messages',
         ]);
     }
 }

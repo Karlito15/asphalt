@@ -64,9 +64,9 @@ class GarageBlueprintType extends AbstractForm
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'data_class' => GarageBlueprint::class,
-            'allow_extra_fields' => false,
-            'translation_domain' => 'forms',//messages
+            'data_class'            => GarageBlueprint::class,
+            'allow_extra_fields'    => false,
+            'translation_domain'    => false,
         ]);
     }
 
@@ -78,9 +78,10 @@ class GarageBlueprintType extends AbstractForm
     private static function attrClassPrivate(): array
     {
         return [
-            'autocomplete' => 'off',
-            'class'        => 'form-control text-center',
-            'min'          => 0,
+            'autocomplete'  => 'off',
+            'class'         => 'poppins-bold py-1 fs-4 text-center text-primary-emphasis box--saphir blueprint-value',
+            'min'           => 0,
+            'inputmode'     => 'numeric',
         ];
     }
 }

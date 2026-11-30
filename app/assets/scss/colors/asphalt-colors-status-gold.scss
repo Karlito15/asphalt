@@ -1,0 +1,24 @@
+// Color system
+
+// fusv-disable
+$status-gold-100: tint-color($status-gold, 80%) !default;
+$status-gold-200: tint-color($status-gold, 60%) !default;
+$status-gold-300: tint-color($status-gold, 40%) !default;
+$status-gold-400: tint-color($status-gold, 20%) !default;
+$status-gold-500: $status-gold !default;
+$status-gold-600: shade-color($status-gold, 20%) !default;
+$status-gold-700: shade-color($status-gold, 40%) !default;
+$status-gold-800: shade-color($status-gold, 60%) !default;
+$status-gold-900: shade-color($status-gold, 80%) !default;
+
+$status-golds: (
+  "status-gold-100": $status-gold-100,
+  "status-gold-200": $status-gold-200,
+  "status-gold-300": $status-gold-300,
+  "status-gold-400": $status-gold-400,
+  "status-gold-500": $status-gold-500,
+  "status-gold-600": $status-gold-600,
+  "status-gold-700": $status-gold-700,
+  "status-gold-800": $status-gold-800,
+  "status-gold-900": $status-gold-900
+) !default;

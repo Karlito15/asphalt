@@ -1,0 +1,83 @@
+/**** TITLE ****/
+/* By  ChatGPT */
+
+.title-premium {
+    background:
+        linear-gradient(
+            180deg,
+            var(--bs-dark) 0%,
+            var(--bs-dark) 20%,
+            var(--bs-dark) 40%,
+            var(--bs-dark) 60%,
+            var(--bs-dark) 80%,
+            var(--bs-dark) 100%
+        );
+}
+
+.title-default {
+    background:
+        linear-gradient(
+            180deg,
+            var(--color-red) 0%,
+            var(--color-red) 20%,
+            var(--color-red) 40%,
+            var(--color-red) 60%,
+            var(--color-red) 80%,
+            var(--color-red) 100%
+        );
+}
+
+.title-unblock {
+    background:
+        linear-gradient(
+            180deg,
+            var(--color-green) 0%,
+            var(--color-green) 20%,
+            var(--color-green) 40%,
+            var(--color-green) 60%,
+            var(--color-green) 80%,
+            var(--color-green) 100%
+        );
+}
+
+.title-gold {
+    background:
+        linear-gradient(
+            180deg,
+            var(--color-gold) 0%,
+            var(--color-gold),
+            var(--color-gold),
+            var(--color-gold),
+            var(--color-gold),
+            var(--color-gold) 100%
+        );
+}
+
+.title-to-upgrade {
+    background:
+        linear-gradient(
+            180deg,
+            var(--color-blue) 0%,
+            var(--color-blue) 20%,
+            var(--color-blue) 40%,
+            var(--color-blue) 60%,
+            var(--color-blue) 80%,
+            var(--color-blue) 100%
+        );
+}
+
+.title-premium,
+.title-default,
+.title-unblock,
+.title-gold,
+.title-to-upgrade {
+    font-family: "Black Ops One", sans-serif;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0.25px rgba(200, 200, 200, 0.5);
+    text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.15),
+        0 2px 2px rgba(0, 0, 0, 0.35),
+        0 4px 8px rgba(0, 0, 0, 0.25)
+    ;
+}

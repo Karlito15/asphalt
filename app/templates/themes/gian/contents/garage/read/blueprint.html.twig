@@ -1,0 +1,12 @@
+
+<section class="{{ BackgroundColor }} mt-3">
+    <header class="text-end pt-3 px-3">
+        <h3>
+            {{ 'text.blueprint'|trans|plural|upper }}&nbsp;<i class="fa-solid fa-gear"></i>
+        </h3>
+    </header>
+
+    <main class="container-fluid">
+        <twig:ReadBlueprint entity="{{ entity }}" />
+    </main>
+</section>

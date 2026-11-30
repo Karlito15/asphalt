@@ -45,13 +45,12 @@ final class OrderController extends AbstractBaseController
         // Letter Not Match
         $this->return404($match);
 
-        return $this->render('@App/themes/lte/contents/garage/index.html.twig', [
+        return $this->render('@App/themes/gian/contents/garage/index.html.twig', [
             'breadcrumb'        => self::breadcrumb($breadcrumb),
             'links'             => [],
             'controller_name'   => $title,
             'current_page'      => $request->attributes->get('_route'),
             'entities'          => $repository->getGaragePageOrder(['settingClass.value' => $letter], ['g.carOrder' => 'ASC']),
-            'container'         => 'container-fluid pt-4 px-4',
             'theme'             => 'dark',
         ]);
     }
@@ -76,13 +75,12 @@ final class OrderController extends AbstractBaseController
         // Letter Not Match
         $this->return404($match);
 
-        return $this->render('@App/themes/lte/contents/garage/index.html.twig', [
+        return $this->render('@App/themes/gian/contents/garage/index.html.twig', [
             'breadcrumb'        => self::breadcrumb($breadcrumb),
             'links'             => [],
             'controller_name'   => $title,
             'current_page'      => $request->attributes->get('_route'),
             'entities'          => $repository->getGaragePageOrder(['settingClass.value' => $letter], ['g.statOrder' => 'ASC']),
-            'container'         => 'container-fluid pt-4 px-4',
             'theme'             => 'dark',
         ]);
     }

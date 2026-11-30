@@ -57,7 +57,7 @@ final class RaceController extends AbstractBaseController
         if ($form->isSubmitted() && $form->isValid()) {
             $result = $repository->search($dto);
         }
-        return $this->render('@App/themes/lte/contents/search/race.html.twig', [
+        return $this->render('@App/themes/gian/contents/search/race.html.twig', [
             'breadcrumb'        => self::breadcrumb($breadcrumb),
             'links'             => self::$crud,
             'controller_name'   => $search . ' ' . $title,
@@ -65,7 +65,6 @@ final class RaceController extends AbstractBaseController
             'entities'          => $result,
             'form'              => $form->createView(),
             'count'             => count($result),
-            'container'         => 'container-fluid pt-4 px-4',
             'theme'             => 'dark',
         ]);
     }

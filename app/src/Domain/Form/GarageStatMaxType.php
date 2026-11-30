@@ -17,29 +17,29 @@ class GarageStatMaxType extends AbstractForm
         $builder
             ->add('speed', NumberType::class, [
                 'attr'       => self::attrClassStat(),
-                'label'      => false,
-                'label_attr' => self::labelClass(),
+                'label'      => 'text.stat.max',
+                'label_attr' => self::labelAttrStat(),
                 'scale'      => 2,
                 'required'   => false,
             ])
             ->add('acceleration', NumberType::class, [
                 'attr'       => self::attrClassStat(),
-                'label'      => false,
-                'label_attr' => self::labelClass(),
+                'label'      => 'text.stat.max',
+                'label_attr' => self::labelAttrStat(),
                 'scale'      => 2,
                 'required'   => false,
             ])
             ->add('handling', NumberType::class, [
                 'attr'       => self::attrClassStat(),
-                'label'      => false,
-                'label_attr' => self::labelClass(),
+                'label'      => 'text.stat.max',
+                'label_attr' => self::labelAttrStat(),
                 'scale'      => 2,
                 'required'   => false,
             ])
             ->add('nitro', NumberType::class, [
                 'attr'       => self::attrClassStat(),
-                'label'      => false,
-                'label_attr' => self::labelClass(),
+                'label'      => 'text.stat.max',
+                'label_attr' => self::labelAttrStat(),
                 'scale'      => 2,
                 'required'   => false,
             ])
@@ -49,9 +49,9 @@ class GarageStatMaxType extends AbstractForm
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'data_class' => GarageStatMax::class,
-            'allow_extra_fields' => false,
-            'translation_domain' => 'forms',
+            'data_class'            => GarageStatMax::class,
+            'allow_extra_fields'    => false,
+            'translation_domain'    => 'messages',
         ]);
     }
 }

@@ -165,18 +165,6 @@ class GarageBlueprint
         return $this->total;
     }
 
-    public function getGarage(): ?GarageApp
-    {
-        return $this->garage;
-    }
-
-    public function setGarage(?GarageApp $garage): static
-    {
-        $this->garage = $garage;
-
-        return $this;
-    }
-
     public function setTotal(): static
     {
         $subtotal = $this->getStar2() + $this->getStar3() + $this->getStar4() + $this->getStar5() + $this->getStar6();
@@ -186,6 +174,18 @@ class GarageBlueprint
         } else {
             $this->total = (int) $this->getStar1() + $subtotal;
         }
+
+        return $this;
+    }
+
+    public function getGarage(): ?GarageApp
+    {
+        return $this->garage;
+    }
+
+    public function setGarage(?GarageApp $garage): static
+    {
+        $this->garage = $garage;
 
         return $this;
     }

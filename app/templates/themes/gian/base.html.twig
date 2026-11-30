@@ -12,115 +12,119 @@
 
 {% block stylesheets %}
 
-    <link rel="stylesheet" type="text/css" media="screen" crossorigin="anonymous" href="{{ asset('styles/sidebar.css') }}" />
-    <link rel="stylesheet" type="text/css" media="screen" crossorigin="anonymous" href="{{ asset('styles/scrollbar.css') }}" />
+{% if app.current_route == 'app.garage.index' %}
+    {#Begin::Third Party Plugin(Bootstrap Icons)#}
+    <link rel="stylesheet" type="text/css" href="{{ asset('libraries/bootstrap-icons/1.13.1/bootstrap-icons.min.css') }}" />
+    {#::End::Third Party Plugin(Bootstrap Icons)#}
 
-    <!--begin::Fonts-->
-    <link rel="stylesheet" type="text/css" media="screen" crossorigin="anonymous" href="{{ asset('styles/fonts.css') }}" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Inline&family=Bungee+Shade&family=Monoton&display=swap" rel="stylesheet">
-    <!--end::Fonts-->
+    {#Begin::Third Party Plugin(Bootstrap Table)#}
+    <link rel="stylesheet" type="text/css" href="{{ asset('libraries/bootstrap-table/1.27/dist/bootstrap-table.min.css') }}">
+    {#::End::Third Party Plugin(Bootstrap Table)#}
+{% endif %}
 
-    <!--begin::Third Party Plugin(OverlayScrollbars)-->
-{#    <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/styles/overlayscrollbars.min.css" />#}
-    <!--end::Third Party Plugin(OverlayScrollbars)-->
+    {#Begin::Third Party Plugin(Back To Top)#}
+    <link rel="stylesheet" type="text/css" href="{{ asset('libraries/animated-back-to-top-button/style.css') }}" />
+    {#::End::Third Party Plugin(Back To Top)#}
 
+    {#Begin::Third Party Plugin(Font Awesome)#}
+    <link rel="stylesheet" type="text/css" href="{{ asset('libraries/fontawesome/7.3.1/css/all.min.css') }}" />
+    {#::End::Third Party Plugin(Font Awesome)#}
 
-    {% if app.environment == 'dev' %}
-    <!--begin::Third Party Plugin(Bootstrap Icons)-->
-    <link rel="stylesheet" crossorigin="anonymous" href="{{ asset('libraries/bootstrap-icons/1.13.1/bootstrap-icons.css') }}" />
-    <!--end::Third Party Plugin(Bootstrap Icons)-->
+{% if app.current_route starts with 'app.dashboard.' %}
+    <link rel="stylesheet" type="text/css" href="{{ asset('themes/gian/css/dashboard/box.css') }}">
+{% endif %}
 
-    <!--begin::Required Plugin(AdminLTE)-->
-    <link rel="stylesheet" href="{{ asset('themes/gian/assets/css/adminlte.css') }}" />
-    <!--end::Required Plugin(AdminLTE)-->
+{% if app.current_route starts with 'app.garage.' %}
+    <link rel="stylesheet" type="text/css" href="{{ asset('themes/gian/css/garage/box.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('themes/gian/css/garage/badge.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('themes/gian/css/garage/header.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('themes/gian/css/garage/shield.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('themes/gian/css/garage/slider.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('themes/gian/css/garage/table.css') }}">
+{% endif %}
 
+{% if app.environment == 'dev' %}
     <style>
-        .sidebar-brand, .app-header.bg-body { background-color: mediumpurple !important; }
+        .app-main { min-height: 50vh; }
+        .app-header { background-color: darkgrey !important; }
     </style>
-    {% else %}
+{% endif %}
 
-    <!--begin::Third Party Plugin(Bootstrap Icons)-->
-    <link rel="stylesheet" href="{{ asset('libraries/bootstrap-icons/1.13.1/bootstrap-icons.min.css') }}" crossorigin="anonymous" />
-    <!--end::Third Party Plugin(Bootstrap Icons)-->
-
-    <!--begin::Required Plugin(AdminLTE)-->
-    <link rel="stylesheet" href="{{ asset('themes/gian/assets/css/adminlte.min.css') }}" />
-    <!--end::Required Plugin(AdminLTE)-->
-    {% endif %}
 {% endblock %}
 
 </head>
 
-<body{% block body %}{% endblock %}>
+{% block body %}<body class="layout-fixed">{% endblock %}
 
-<span id="backtotop-btn">
-    <!------------------------->
-    <!-- ROCKET EMOJI BUTTON -->
-    <!------------------------->
-    <span class="rocket">🚀</span>
-    <!----------------->
-    <!-- TEXT BUTTON -->
-    <!----------------->
-    <!-- <span class="text">Back To Top</span> -->
-    <!-------------------------->
-    <!-- ARROW TOP SVG BUTTON -->
-    <!-------------------------->
-    <!-- <img class="arrow-top" src="https://www.linkpicture.com/q/up-arrow.svg"> -->
-</span>
+{#Begin::Back To Top#}
+{% include '@App/themes/gian/partials/back-to-top.html.twig' %}
+{#::End::Back To Top#}
 
-<!--begin::App Wrapper-->
-<div class="app-wrapper">
-    {% block wrapper %}
-        {% block preloader %}{% endblock %}
-    {% endblock %}
+{#Begin::notification#}
+{% block notification %}
+    {% include '@App/themes/gian/partials/notification.html.twig' %}
+{% endblock %}
+{#::End::notification#}
+
+{#Begin::preloader#}
+{#{% block preloader %}#}
+{#    {% include '@App/themes/gian/partials/loader.html.twig' %}#}
+{#{% endblock %}#}
+{#::End::preloader#}
+
+{% block wrapper %}
+{#Begin::App Wrapper#}
+<div class="app-wrapper bg-carbon-fiber">
+
+    {% block header %}{% endblock %}
+
+    {% block sidebar %}{% endblock %}
+
+    {% block container %}{% endblock %}
+
+    {% block footer %}{% endblock %}
 </div>
-<!--end::App Wrapper-->
-
-{% block js %}
-    {% block importmap %}{{ importmap('app') }}{% endblock %}
+{#::End::App Wrapper#}
 {% endblock %}
 
+{#Begin::FrankenPHP#}
 {% set frankenphpHotReload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
 {% if frankenphpHotReload %}
 <meta name="frankenphp-hot-reload:url" content="{{ frankenphpHotReload }}">
 <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
 <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
 {% endif %}
+{#::End::FrankenPHP#}
 
 {% block javascripts %}
 
-    <!--begin::Third Party Plugin(OverlayScrollbars)-->
-{#    <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/browser/overlayscrollbars.browser.es6.min.js" crossorigin="anonymous"></script>#}
-    <!--end::Third Party Plugin(OverlayScrollbars)-->
+    {% block importmap %}{{ importmap('app') }}{% endblock %}
 
-    <!--begin::Required Plugin(popperjs for Bootstrap 5)-->
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" crossorigin="anonymous"></script>
-    <!--end::Required Plugin(popperjs for Bootstrap 5)-->
+    {#Begin::Required Plugin(jQuery 4)#}
+    <script src="{{ asset('libraries/jquery/4.0.0.min.js') }}"></script>
+    {#::End::Required Plugin(jQuery 4)#}
 
-    {% if app.environment == 'dev' %}
-    <!--begin::Required Plugin(Bootstrap 5)-->
-    <script src="{{ asset('libraries/bootstrap/5.3.8/js/bootstrap.js') }}" crossorigin="anonymous"></script>
-    <!--end::Required Plugin(Bootstrap 5)-->
+    {#Begin::Required Plugin(Bootstrap 5)#}
+    <script src="{{ asset('libraries/bootstrap/5.3.8/js/bootstrap.bundle.min.js') }}"></script>
+    {#::End::Required Plugin(Bootstrap 5)#}
 
-    <!--begin::Required Plugin(AdminLTE)-->
-    <script src="{{ asset('themes/gian/assets/js/adminlte.js') }}"></script>
-    <!--end::Required Plugin(AdminLTE)-->
-    {% else %}
-    <!--begin::Required Plugin(Bootstrap 5)-->
-    <script src="{{ asset('libraries/bootstrap/5.3.8/js/bootstrap.min.js') }}" crossorigin="anonymous"></script>
-    <!--end::Required Plugin(Bootstrap 5)-->
+    {#Begin::Required Plugin(Back To Top)#}
+    <script src="{{ asset('libraries/animated-back-to-top-button/backtotop.js') }}" async defer></script>
+    {#::End::Required Plugin(Back To Top)#}
 
-    <!--begin::Required Plugin(AdminLTE)-->
-    <script src="{{ asset('themes/gian/assets/js/adminlte.min.js') }}"></script>
-    <!--end::Required Plugin(AdminLTE)-->
-    {% endif %}
+    {#Begin::Required Plugin(Loader)#}
+    {#<script src="{{ asset('themes/gian/js/loader.js') }}" async defer></script>#}
+    {#::End::Required Plugin(Loader)#}
+
+{% if app.current_route == 'app.garage.index' %}
+    <script src="{{ asset('libraries/bootstrap-table/1.27/dist/bootstrap-table.min.js') }}" async defer></script>
+    <script src="{{ asset('themes/gian/js/garage/index.js') }}" async defer></script>
+{% endif %}
+
+{% if app.current_route === 'app.garage.update' %}
+    <script src="{{ asset('themes/gian/js/garage/blueprint.js') }}" async defer></script>
+{% endif %}
 
 {% endblock %}
-
-{# Load libraires #}
-{% include '@App/themes/gian/partials/libraries.html.twig' %}
-
 </body>
 </html>

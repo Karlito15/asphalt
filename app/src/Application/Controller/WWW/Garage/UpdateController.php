@@ -8,6 +8,7 @@ use App\Domain\Entity\GarageApp;
 use App\Domain\Form\GarageAppUpdateType;
 use App\Infrastructure\Abstract\Controller\AbstractBaseController;
 use App\Infrastructure\Event\Garage\AppEvent;
+use App\Infrastructure\Event\Garage\StatisticalEvent;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -19,7 +20,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 #[Route(
 	path: '/{_locale<%app.supported_locales%>}/garage',
 	name: 'app.garage.',
-	requirements: ['id' => Requirement::DIGITS, 'slug' => Requirement::ASCII_SLUG, 'mode' => Requirement::ASCII_SLUG],
+	requirements: ['id' => Requirement::DIGITS, 'slug' => Requirement::ASCII_SLUG],
 	options: ['expose' => false],
 	methods: ['GET', 'POST'],
 	schemes: ['http', 'https'],
@@ -37,18 +38,13 @@ final class UpdateController extends AbstractBaseController
         'delete' => 'app.garage.delete',
 	];
 
-	#[Route('/update/{mode}/{id}/{slug}.php',
-        name: 'update',
-        requirements: ['mode' => 'light|full'],
-        defaults: ['mode' => 'light'],
-    )]
+	#[Route(path: '/update/{id}/{slug}.php', name: 'update')]
 	public function update(
 		EntityManagerInterface $manager,
 		EventDispatcherInterface $dispatcher,
 		GarageApp $entity,
 		Request $request,
         TranslatorInterface $translator,
-        string $mode
 	): Response
 	{
 		### Variables
@@ -71,6 +67,7 @@ final class UpdateController extends AbstractBaseController
 			try {
 				### Events
                 $dispatcher->dispatch(new AppEvent($entity));
+                $dispatcher->dispatch(new StatisticalEvent());
 
 				### Doctrine
 				$manager->flush();
@@ -92,16 +89,25 @@ final class UpdateController extends AbstractBaseController
             );
 		}
 
-		return $this->render('@App/themes/lte/contents/garage/update.html.twig', [
+		return $this->render('@App/themes/gian/contents/garage/update.html.twig', [
 			'breadcrumb'        => self::breadcrumb($breadcrumb),
 			'links'             => self::$crud,
 			'controller_name'   => $title,
 			'current_page'      => $request->attributes->get('_route'),
             'entity'            => $entity,
+            'balanceAmount'     => $entity->getAmount(),
+            'balanceDue'        => $entity->getDue(),
+            'balancePaid'       => $entity->getPaid(),
+            'blueprint'         => $entity->getBlueprint(),
+            'rank'              => $entity->getRank(),
+            'statActual'        => $entity->getStatActual(),
+            'statMax'           => $entity->getStatMax(),
+            'statMin'           => $entity->getStatMin(),
+            'status'            => $entity->getStatus(),
+            'statusControl'     => $entity->getStatusControl(),
+            'upgrade'           => $entity->getUpgrade(),
             'form'              => $form,
-            'container'         => 'container-fluid pt-4 px-4',
             'theme'             => 'dark',
-            'mode'              => $mode,
 		]);
 	}
 }

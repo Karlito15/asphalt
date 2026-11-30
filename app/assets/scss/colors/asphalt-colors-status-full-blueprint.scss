@@ -1,0 +1,24 @@
+// Color system
+
+// fusv-disable
+$status-full-blueprint-100: tint-color($status-full-blueprint, 80%) !default;
+$status-full-blueprint-200: tint-color($status-full-blueprint, 60%) !default;
+$status-full-blueprint-300: tint-color($status-full-blueprint, 40%) !default;
+$status-full-blueprint-400: tint-color($status-full-blueprint, 20%) !default;
+$status-full-blueprint-500: $status-full-blueprint !default;
+$status-full-blueprint-600: shade-color($status-full-blueprint, 20%) !default;
+$status-full-blueprint-700: shade-color($status-full-blueprint, 40%) !default;
+$status-full-blueprint-800: shade-color($status-full-blueprint, 60%) !default;
+$status-full-blueprint-900: shade-color($status-full-blueprint, 80%) !default;
+
+$status-full-blueprints: (
+  "status-full-blueprint-100": $status-full-blueprint-100,
+  "status-full-blueprint-200": $status-full-blueprint-200,
+  "status-full-blueprint-300": $status-full-blueprint-300,
+  "status-full-blueprint-400": $status-full-blueprint-400,
+  "status-full-blueprint-500": $status-full-blueprint-500,
+  "status-full-blueprint-600": $status-full-blueprint-600,
+  "status-full-blueprint-700": $status-full-blueprint-700,
+  "status-full-blueprint-800": $status-full-blueprint-800,
+  "status-full-blueprint-900": $status-full-blueprint-900
+) !default;

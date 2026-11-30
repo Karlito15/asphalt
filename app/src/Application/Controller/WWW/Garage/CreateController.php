@@ -105,7 +105,7 @@ final class CreateController extends AbstractBaseController
                 status: Response::HTTP_SEE_OTHER);
         }
 
-        return $this->render('@App/themes/lte/contents/garage/create.html.twig', [
+        return $this->render('@App/themes/gian/contents/garage/create.html.twig', [
             'breadcrumb'        => self::breadcrumb($breadcrumb),
             'links'             => self::$crud,
             'controller_name'   => $title,
@@ -113,7 +113,6 @@ final class CreateController extends AbstractBaseController
             'garage'            => $garage,
             'game_update_last'  => $manager->getRepository(GarageApp::class)->getLastUpdate(),
             'form'              => $form,
-            'container'         => 'container-fluid pt-4 px-4',
             'theme'             => 'dark',
         ]);
     }

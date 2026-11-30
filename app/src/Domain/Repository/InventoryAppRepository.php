@@ -30,6 +30,15 @@ class InventoryAppRepository extends ServiceEntityRepository
         return $this->findBy(['category' => $query]);
     }
 
+    /**
+     * @param string $slug
+     * @return InventoryApp
+     */
+    public function findBySlug(string $slug): InventoryApp
+    {
+        return $this->findOneBy(['slug' => $slug]);
+    }
+
     ### EXPORTS
 
     /**

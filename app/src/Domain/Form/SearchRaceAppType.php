@@ -92,7 +92,7 @@ class SearchRaceAppType extends AbstractType
             'csrf_protection' => false,
             'data_class' => RaceDTO::class,
             'method' => 'GET',
-            'translation_domain' => 'forms',//messages
+            'translation_domain' => 'messages',
         ]);
     }
 }

@@ -1,0 +1,70 @@
+{% if entity.stars == 3 %}
+    {% set col = 4 %}
+{% elseif entity.stars == 4 %}
+    {% set col = 5 %}
+{% elseif entity.stars == 5 %}
+    {% set col = 6 %}
+{% elseif entity.stars == 6 %}
+    {% set col = 7 %}
+{% else %}
+    {% set col = 7 %}
+{% endif %}
+
+<section class="{{ BackgroundColor }} mt-3">
+    <header class="text-end pt-3 px-3">
+        <h3>
+            {{ 'text.rank'|trans|plural|upper }}&nbsp;<i class="fa-solid fa-trophy"></i>
+        </h3>
+    </header>
+    <main class="container-fluid">
+        <div class="row row-cols-{{ col }} text-center {{ TextColor }}">
+            <div class="col">
+                <span class="d-sm-block d-lg-none"><label for="start">{{ 'text.start'|trans }}</label></span>
+                <span class="d-sm-none d-lg-block"><label for="start"><i class="{{ icons.star.empty }}"></i></label></span>
+            </div>
+            <div class="col">
+                <span class="d-sm-block d-lg-none"><label for="star1">{{ 'text.star1'|trans }}</label></span>
+                <span class="d-sm-none d-lg-block"><label for="star1"><i class="{{ icons.star.full }}"></i></label></span>
+            </div>
+            <div class="col">
+                <span class="d-sm-block d-lg-none"><label for="star2">{{ 'text.star2'|trans }}</label></span>
+                <span class="d-sm-none d-lg-block"><label for="star2">{% for i in 1..2 %}<i class="{{ icons.star.full }}"></i>{% endfor  %}</label></span>
+            </div>
+            <div class="col">
+                <span class="d-sm-block d-lg-none"><label for="star3">{{ 'text.star3'|trans }}</label></span>
+                <span class="d-sm-none d-lg-block"><label for="star3">{% for i in 1..3 %}<i class="{{ icons.star.full }}"></i>{% endfor  %}</label></span>
+            </div>
+{% if entity.stars >= 4 %}
+            <div class="col">
+                <span class="d-sm-block d-lg-none"><label for="star4">{{ 'text.star4'|trans }}</label></span>
+                <span class="d-sm-none d-lg-block"><label for="star4">{% for i in 1..4 %}<i class="{{ icons.star.full }}"></i>{% endfor  %}</label></span>
+            </div>
+{% endif %}
+{% if entity.stars >= 5 %}
+            <div class="col">
+                <span class="d-sm-block d-lg-none"><label for="star5">{{ 'text.star5'|trans }}</label></span>
+                <span class="d-sm-none d-lg-block"><label for="star5">{% for i in 1..5 %}<i class="{{ icons.star.full }}"></i>{% endfor  %}</label></span>
+            </div>
+{% endif %}
+{% if entity.stars >= 6 %}
+            <div class="col">
+                <span class="d-sm-block d-lg-none"><label for="star6">{{ 'text.star6'|trans }}</label></span>
+                <span class="d-sm-none d-lg-block"><label for="star6">{% for i in 1..6 %}<i class="{{ icons.star.full }}"></i>{% endfor  %}</label></span>
+            </div>
+{% endif %}
+            <div class="col"><input id="start" class="form-control-plaintext text-center" type="text" value="{{ entity.rank.star0 }}"></div>
+            <div class="col"><input id="star1" class="form-control-plaintext text-center" type="text" value="{{ entity.rank.star1 }}"></div>
+            <div class="col"><input id="star2" class="form-control-plaintext text-center" type="text" value="{{ entity.rank.star2 }}"></div>
+            <div class="col"><input id="star3" class="form-control-plaintext text-center" type="text" value="{{ entity.rank.star3 }}"></div>
+{% if entity.stars >= 4 %}
+            <div class="col"><input id="star4" class="form-control-plaintext text-center" type="text" value="{{ entity.rank.star4 }}"></div>
+{% endif %}
+{% if entity.stars >= 5 %}
+            <div class="col"><input id="star5" class="form-control-plaintext text-center" type="text" value="{{ entity.rank.star5 }}"></div>
+{% endif %}
+{% if entity.stars >= 6 %}
+            <div class="col"><input id="star6" class="form-control-plaintext text-center" type="text" value="{{ entity.rank.star6 }}"></div>
+{% endif %}
+        </div>
+    </main>
+</section>

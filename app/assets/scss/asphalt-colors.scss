@@ -1,34 +1,55 @@
 // Color system
 
 // scss-docs-start color-variables
-$credit:    #FEC500 !default;
-$token:     #0090FF !default;
-$epic:      #FF0054 !default;
-$overlock:  #FC5B00 !default;
-$gauntlet:  #30EDFB !default;
-$style:     #71B9B9 !default;
-$vip:       #765106 !default;
+$garage-acceleration:       #142974 !default;
+$garage-handling:           #17092B !default;
+$garage-nitro:              #D96228 !default;
+$garage-speed:              #9B2226 !default;
+$money-credit:              #FEC500 !default;
+$money-epic:                #B1003A !default;
+$money-gauntlet:            #30EDFB !default;
+$money-overlock:            #E05000 !default;
+$money-token:               #0090FF !default;
+$status-block:              #C94B50 !default;
+$status-full-blueprint:     #000000 !default;
+$status-gold:               #C6A15B !default;
+$status-to-upgrade:         #3978B9 !default;
+$status-unblock:            #328568 !default;
 // scss-docs-end color-variables
 
 // scss-docs-start colors-map
 $asphalt-colors: (
-  "credit":   $credit,
-  "token":    $token,
-  "epic":     $epic,
-  "overlock": $overlock,
-  "gauntlet": $gauntlet,
-  "style":    $style,
-  "vip":      $vip,
+  "garage-acceleration":    $garage-acceleration,
+  "garage-handling":        $garage-handling,
+  "garage-nitro":           $garage-nitro,
+  "garage-speed":           $garage-speed,
+  "money-credit":           $money-credit,
+  "money-epic":             $money-epic,
+  "money-gauntlet":         $money-gauntlet,
+  "money-overlock":         $money-overlock,
+  "money-token":            $money-token,
+  "status-block":           $status-block,
+  "status-full-blueprint":  $status-full-blueprint,
+  "status-gold":            $status-gold,
+  "status-to-upgrade":      $status-to-upgrade,
+  "status-unblock":         $status-unblock,
 ) !default;
 // scss-docs-end colors-map
 
-@import "asphalt-colors-credit";
-@import "asphalt-colors-token";
-@import "asphalt-colors-epic";
-@import "asphalt-colors-overlock";
-@import "asphalt-colors-gauntlet";
-@import "asphalt-colors-style";
-@import "asphalt-colors-vip";
+@import "colors/asphalt-colors-garage-acceleration";
+@import "colors/asphalt-colors-garage-handling";
+@import "colors/asphalt-colors-garage-nitro";
+@import "colors/asphalt-colors-garage-speed";
+@import "colors/asphalt-colors-money-credit";
+@import "colors/asphalt-colors-money-token";
+@import "colors/asphalt-colors-money-epic";
+@import "colors/asphalt-colors-money-overlock";
+@import "colors/asphalt-colors-money-gauntlet";
+@import "colors/asphalt-colors-status-block";
+@import "colors/asphalt-colors-status-unblock";
+@import "colors/asphalt-colors-status-gold";
+@import "colors/asphalt-colors-status-to-upgrade";
+@import "colors/asphalt-colors-status-full-blueprint";
 
 // Color system
 $theme-colors: map-merge($theme-colors, $asphalt-colors);

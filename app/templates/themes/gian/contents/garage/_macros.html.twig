@@ -1,0 +1,30 @@
+
+{% macro BackgroundColor(status) %}
+    {% if status.unblock == true and status.gold == false and status.toUpgrade == false %}
+        section-unblock
+    {% endif %}
+    {% if status.unblock == true and status.gold == true %}
+        section-gold
+    {% endif %}
+    {% if status.unblock == true and status.toUpgrade == true %}
+        section-to-upgrade
+    {% endif %}
+    {% if status.unblock == false %}
+        section-default
+    {% endif %}
+{% endmacro %}
+
+{% macro TextColor(status) %}
+    {% if status.unblock == true and status.gold == false and status.toUpgrade == false %}
+        title-unblock
+    {% endif %}
+    {% if status.unblock == true and status.gold == true %}
+        title-gold
+    {% endif %}
+    {% if status.unblock == true and status.toUpgrade == true %}
+        title-to-upgrade
+    {% endif %}
+    {% if status.unblock == false %}
+        title-default
+    {% endif %}
+{% endmacro %}

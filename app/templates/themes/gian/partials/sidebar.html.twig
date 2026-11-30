@@ -1,0 +1,246 @@
+
+<aside class="app-sidebar">
+
+    <nav class="sidebar">
+        <div class="sidebar-top-wrapper">
+            <div class="sidebar-top">
+                <a href="{{ path('app.dashboard.index') }}" class="logo__wrapper">
+                    <img src="{{ asset('images/logo-white-x64.png') }}" alt="Logo" class="logo-small">
+                    <span class="hide">
+                        {{ metas.title|u.truncate(7) }}
+                    </span>
+                </a>
+            </div>
+            <div class="expand-btn">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M6.00979 2.72L10.3565 7.06667C10.8698 7.58 10.8698 8.42 10.3565 8.93333L6.00979 13.28"
+                        stroke-width="1.5"
+                        stroke-miterlimit="10"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+            </div>
+        </div>
+        <div class="sidebar-links">
+            <h6>Main</h6>
+            <ul>
+                <li>
+                    <a href="{{ path('app.dashboard.index') }}" title="{{ 'text.dashboard'|trans }}" class="tooltip">
+                        <i class="fa-regular fa-house"></i>
+                        <span class="link hide">{{ 'text.dashboard'|trans }}</span>
+                        <span class="tooltip__content">{{ 'text.dashboard'|trans }}</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ path('app.garage.index') }}" title="{{ 'text.garage'|trans }}" class="tooltip">
+                        <i class="fa-solid fa-car"></i>
+                        <span class="link hide">{{ 'text.garage'|trans }}</span>
+                        <span class="tooltip__content">{{ 'text.garage'|trans }}</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="divider"></div>
+            <h6>{{ 'text.filter'|trans|plural }}</h6>
+            <ul>
+                <li class="has-submenu">
+                    <a href="javascript:void(0);" title="{{ 'text.filter'|trans|plural }}" class="tooltip submenu-toggle" aria-expanded="false" aria-controls="submenu-reports">
+                        <i class="fa-solid fa-filter"></i>
+                        <span class="link hide">{{ 'text.filter'|trans|plural }} #1</span>
+                        <svg
+                            class="chevron hide"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            stroke-width="2"
+                            stroke="currentColor"
+                            fill="none"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M9 6l6 6l-6 6" />
+                        </svg>
+                        <span class="tooltip__content">{{ 'text.filter'|trans|plural }} #1</span>
+                    </a>
+                    <ul class="submenu" id="submenu-reports">
+                        <li class="submenu-title">{{ 'text.setting'|trans|plural }}</li>
+                        <li><a href="{{ path('app.page.filter.block', {'letter' : 'S'}) }}"><span class="link">{{ 'text.block'|trans }}</span></a></li>
+                        <li><a href="{{ path('app.page.filter.unblock', {'letter' : 'S'}) }}"><span class="link">{{ 'text.unblock'|trans }}</span></a></li>
+                        <li><a href="{{ path('app.page.filter.gold', {'letter' : 'S'}) }}"><span class="link">{{ 'text.gold'|trans }}</span></a></li>
+                        <li><a href="{{ path('app.page.filter.evo', {'letter' : 'S'}) }}"><span class="link">{{ 'text.evo'|trans }}</span></a></li>
+                        <li><a href="{{ path('app.page.filter.event', {'letter' : 'S'}) }}"><span class="link">{{ 'text.event.class'|trans }}</span></a></li>
+                        <li><a href="{{ path('app.page.filter.to.upgrade', {'letter' : 'S'}) }}"><span class="link">{{ 'text.to.upgrade'|trans }}</span></a></li>
+                        <li><a href="{{ path('app.page.filter.to.gold', {'letter' : 'S'}) }}"><span class="link">{{ 'text.to.gold'|trans }}</span></a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="javascript:void(0);" title="{{ 'text.filter'|trans|plural }}" class="tooltip submenu-toggle" aria-expanded="false" aria-controls="submenu-reports">
+                        <i class="fa-solid fa-filter"></i>
+                        <span class="link hide">{{ 'text.filter'|trans|plural }} #2</span>
+                        <svg
+                            class="chevron hide"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            stroke-width="2"
+                            stroke="currentColor"
+                            fill="none"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M9 6l6 6l-6 6" />
+                        </svg>
+                        <span class="tooltip__content">{{ 'text.filter'|trans|plural }} #2</span>
+                    </a>
+                    <ul class="submenu" id="submenu-reports">
+                        <li class="submenu-title">{{ 'text.setting'|trans|plural }}</li>
+                        <li><a href="{{ path('app.page.filter.full.blueprint', {'letter' : 'S'}) }}"><span class="link">{{ 'text.full.blueprint'|trans }}</span></a></li>
+                        <li><a href="{{ path('app.page.filter.full.upgrade', {'letter' : 'S'}) }}"><span class="link">{{ 'text.full.upgrade'|trans }}</span></a></li>
+                        <li><a href="javascript:void(0);"><span class="link">{{ 'text.brand'|trans }}</span></a></li>
+                        {#<li><a href="javascript:void(0);"><span class="link">{{ 'text.class'|trans }}</span></a></li>#}
+                    </ul>
+                </li>
+            </ul>
+            <div class="divider"></div>
+            <h6>{{ 'text.order'|trans|plural }}</h6>
+            <ul>
+                <li class="has-submenu">
+                    <a href="javascript:void(0);" title="{{ 'text.order'|trans|plural }}" class="tooltip submenu-toggle" aria-expanded="false" aria-controls="submenu-reports">
+                        <i class="fa-solid fa-arrow-up-a-z"></i>
+                        <span class="link hide">{{ 'text.order'|trans|plural }}</span>
+                        <svg
+                            class="chevron hide"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            stroke-width="2"
+                            stroke="currentColor"
+                            fill="none"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M9 6l6 6l-6 6" />
+                        </svg>
+                        <span class="tooltip__content">{{ 'text.order'|trans|plural }}</span>
+                    </a>
+                    <ul class="submenu" id="submenu-reports">
+                        <li class="submenu-title">{{ 'text.setting'|trans|plural }}</li>
+                        <li><a href="{{ path('app.page.order.class', {'letter' : 'S'}) }}"><span class="link">{{ 'text.order.class'|trans }}</span></a></li>
+                        <li><a href="{{ path('app.page.order.stat', {'letter' : 'S'}) }}"><span class="link">{{ 'text.order.stat'|trans }}</span></a></li>
+                        {#<li><a href="javascript:void(0);"><span class="link">{{ 'text.blueprint'|trans }}</span></a></li>#}
+                    </ul>
+                </li>
+            </ul>
+            <div class="divider"></div>
+            <h6>{{ 'text.setting'|trans|plural }}</h6>
+            <ul>
+                <li class="has-submenu">
+                    <a href="javascript:void(0);" title="{{ 'text.setting'|trans|plural }}" class="tooltip submenu-toggle" aria-expanded="false" aria-controls="submenu-reports">
+                        <span class="link hide">{{ 'text.setting'|trans|plural }}</span>
+                        <svg
+                            class="chevron hide"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24"
+                            stroke-width="2"
+                            stroke="currentColor"
+                            fill="none"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M9 6l6 6l-6 6" />
+                        </svg>
+                        <span class="tooltip__content">{{ 'text.setting'|trans|plural }}</span>
+                    </a>
+                    <ul class="submenu" id="submenu-reports">
+                        <li class="submenu-title">{{ 'text.setting'|trans|plural }}</li>
+                        <li><a href="javascript:void(0);"><span class="link">{{ 'text.blueprint'|trans }}</span></a></li>
+                        <li><a href="javascript:void(0);"><span class="link">{{ 'text.brand'|trans }}</span></a></li>
+                        <li><a href="javascript:void(0);"><span class="link">{{ 'text.class'|trans }}</span></a></li>
+                        <li><a href="javascript:void(0);"><span class="link">{{ 'text.level'|trans }}</span></a></li>
+                        <li><a href="javascript:void(0);"><span class="link">{{ 'text.unit-price'|trans }}</span></a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <div class="sidebar-links bottom-links">
+            <h6>{{ 'text.back-office'|trans }}</h6>
+            <ul>
+                <li>
+                    <a href="javascript:void(0);" class="tooltip" title="Link">
+                        <i class="fa-solid fa-gear"></i>
+                        <span class="link hide">Link</span>
+                        <span class="tooltip__content">Link</span>
+                    </a>
+                </li>
+{#                <li>#}
+{#                    <a href="javascript:void(0);" class="tooltip" title="{{ 'text.blueprint'|trans|plural }}">#}
+{#                        <i class="fa-solid fa-gear"></i>#}
+{#                        <span class="link hide">{{ 'text.blueprint'|trans }}</span>#}
+{#                        <span class="tooltip__content">{{ 'text.blueprint'|trans }}</span>#}
+{#                    </a>#}
+{#                </li>#}
+{#                <li>#}
+{#                    <a href="javascript:void(0);" class="tooltip" title="{{ 'text.brand'|trans|plural }}">#}
+{#                        <i class="fa-solid fa-gear"></i>#}
+{#                        <span class="link hide">{{ 'text.brand'|trans }}</span>#}
+{#                        <span class="tooltip__content">{{ 'text.brand'|trans }}</span>#}
+{#                    </a>#}
+{#                </li>#}
+{#                <li>#}
+{#                    <a href="javascript:void(0);" class="tooltip" title="{{ 'text.class'|trans|plural }}">#}
+{#                        <i class="fa-solid fa-gear"></i>#}
+{#                        <span class="link hide">{{ 'text.class'|trans }}</span>#}
+{#                        <span class="tooltip__content">{{ 'text.class'|trans }}</span>#}
+{#                    </a>#}
+{#                </li>#}
+{#                <li>#}
+{#                    <a href="javascript:void(0);" class="tooltip" title="{{ 'text.level'|trans|plural }}">#}
+{#                        <i class="fa-solid fa-gear"></i>#}
+{#                        <span class="link hide">{{ 'text.level'|trans }}</span>#}
+{#                        <span class="tooltip__content">{{ 'text.level'|trans }}</span>#}
+{#                    </a>#}
+{#                </li>#}
+{#                <li>#}
+{#                    <a href="javascript:void(0);" class="tooltip" title="{{ 'text.unit-price'|trans|plural }}">#}
+{#                        <i class="fa-solid fa-gear"></i>#}
+{#                        <span class="link hide">{{ 'text.unit-price'|trans }}</span>#}
+{#                        <span class="tooltip__content">{{ 'text.unit-price'|trans }}</span>#}
+{#                    </a>#}
+{#                </li>#}
+            </ul>
+        </div>
+        <div class="divider"></div>
+        <div class="sidebar__profile">
+            <div class="avatar__wrapper">
+                <img class="avatar" src="{{ asset('images/sako-01.jpg') }}" alt="Sako Picture">
+                <div class="online__status"></div>
+            </div>
+            <section class="avatar__name hide">
+                <div class="user-name">Sako</div>
+                <div class="email">sako@rottweiler.waouf</div>
+            </section>
+            <a href="javascript:void(0);" class="logout">
+                {#<i class="fa-solid fa-arrow-right-from-bracket"></i>#}
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     class="icon icon-tabler icon-tabler-logout"
+                     width="24"
+                     height="24"
+                     viewBox="0 0 24 24"
+                     stroke-width="2"
+                     stroke="currentColor"
+                     fill="none"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                >
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                    <path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2"></path>
+                    <path d="M9 12h12l-3 -3"></path>
+                    <path d="M18 15l3 -3"></path>
+                </svg>
+            </a>
+        </div>
+    </nav>
+
+</aside>

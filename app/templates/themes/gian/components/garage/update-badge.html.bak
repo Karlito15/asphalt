@@ -1,0 +1,9 @@
+<div class="col" {{ attributes }}>
+    <!-- component HTML -->
+    <div class="badge {{ BackgroundColor }} {{ color }}">
+        <span class="badge-icon">
+            <i class="{{ icon }} fa-2x"></i>
+        </span>
+        <p class="mt-2 mb-0">{{ label|default('') }}</p>
+    </div>
+</div>

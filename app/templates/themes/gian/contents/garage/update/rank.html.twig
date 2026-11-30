@@ -1,0 +1,20 @@
+
+{% set column = (entity.stars + 1) %}
+
+<section class="{{ BackgroundColor }} mt-3 p-3">
+    <div class="row row-cols-lg-{{ column}}">
+        <twig:UpdateRank formulaire="{{ form.rank.star0.vars.form }}" />
+        <twig:UpdateRank formulaire="{{ form.rank.star1.vars.form }}" />
+        <twig:UpdateRank formulaire="{{ form.rank.star2.vars.form }}" />
+        <twig:UpdateRank formulaire="{{ form.rank.star3.vars.form }}" />
+        {% if entity.stars >= 4 %}
+        <twig:UpdateRank formulaire="{{ form.rank.star4.vars.form }}" />
+        {% endif %}
+        {% if entity.stars >= 5 %}
+        <twig:UpdateRank formulaire="{{ form.rank.star5.vars.form }}" />
+        {% endif %}
+        {% if entity.stars >= 6 %}
+        <twig:UpdateRank formulaire="{{ form.rank.star6.vars.form }}" />
+        {% endif %}
+    </div>
+</section>

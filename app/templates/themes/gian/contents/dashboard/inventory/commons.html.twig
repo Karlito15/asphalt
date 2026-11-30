@@ -1,0 +1,30 @@
+
+	<h3 class="text-start text-uppercase titillium-web-black">
+		{{ 'text.common'|trans|plural }}
+	</h3>
+	<div class="row row-cols-lg-4">
+        <twig:DashboardImport
+            maxValue="{{ 1000 }}"
+            letter="{{ 'text.overlock'|trans|plural }}"
+            icon="fa-solid fa-rocket"
+            entity="{{ commons.0 }}"
+        />
+        <twig:DashboardImport
+            maxValue="{{ 1000 }}"
+            letter="{{ 'text.overlock'|trans|plural }}"
+            icon="fa-solid fa-gauge-high"
+            entity="{{ commons.1 }}"
+        />
+        <twig:DashboardImport
+            maxValue="{{ 1000 }}"
+            letter="{{ 'text.overlock'|trans|plural }}"
+            icon="fa-solid fa-gear"
+            entity="{{ commons.2 }}"
+        />
+        <twig:DashboardImport
+            maxValue="{{ 1000 }}"
+            letter="{{ 'text.overlock'|trans|plural }}"
+            icon="fa-solid fa-fire"
+            entity="{{ commons.3 }}"
+        />
+	</div>

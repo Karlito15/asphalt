@@ -12,10 +12,48 @@ use Doctrine\ORM\EntityManagerInterface;
 
 final readonly class Garage
 {
+    private const CLASSES  = ['class-a', 'class-b', 'class-c', 'class-d', 'class-s'];
+
+    private const STATUSES = [
+        'all'             => 'Garage',
+        'unblock'         => 'Unblock',
+        'block'           => 'Block',
+        'gold'            => 'Gold',
+        'evo'             => 'EVO',
+        'full-blueprints' => 'Full Blueprint',
+        'full-upgrades'   => 'Full Upgrade',
+        'full-imports'    => 'Full Import',
+        'to-upgrade'      => 'To Upgrade',
+        'to-gold'         => 'To Gold',
+    ];
+
     public function __construct(
         private EntityManagerInterface $manager,
     )
     {}
+
+    public function buildStatusTable(): array
+    {
+        $table = [];
+
+        foreach (self::STATUSES as $field => $label) {
+            $byCategory = $this->manager->getRepository(GarageApp::class)->countByCategoryForStatus($field);
+
+            $row   = ['label' => $label, 'values' => []];
+            $total = 0;
+
+            foreach (self::CLASSES as $cat) {
+                $count = $byCategory[$cat] ?? 0;
+                $row['values'][$cat] = $count;
+                $total += $count;
+            }
+
+            $row['total'] = $total;
+            $table[] = $row;
+        }
+
+        return $table;
+    }
 
     public function countGarageByClass(): void
     {
@@ -140,12 +178,53 @@ final readonly class Garage
 
     public function countGarageFullUpgradeByClass(): void
     {
+        $name = 'garage-full-upgrades';
+        $stat = $this->initClass($name);
+        $stat->setValue([
+           'D' => 0,
+           'C' => 0,
+           'B' => 0,
+           'A' => 0,
+           'S' => 0,
+           'T' => 0,
+        ]);
 
+        $this->manager->persist($stat);
+        $this->manager->flush();
     }
 
     public function countGarageFullImportByClass(): void
     {
+        $name = 'garage-full-imports';
+        $stat = $this->initClass($name);
+        $stat->setValue([
+           'D' => 0,
+           'C' => 0,
+           'B' => 0,
+           'A' => 0,
+           'S' => 0,
+           'T' => 0,
+        ]);
 
+        $this->manager->persist($stat);
+        $this->manager->flush();
+    }
+
+    public function countGarageToGoldByClass(): void
+    {
+        $name = 'garage-to-gold';
+        $stat = $this->initClass($name);
+        $stat->setValue([
+           'D' => 0,
+           'C' => 0,
+           'B' => 0,
+           'A' => 0,
+           'S' => 0,
+           'T' => 0,
+        ]);
+
+        $this->manager->persist($stat);
+        $this->manager->flush();
     }
 
     /** PRIVATE METHODS */
@@ -158,10 +237,10 @@ final readonly class Garage
     {
         $q = $this->manager->getRepository(StatisticalGarage::class)->findOneBy(['name' => $name]);
         if ($q === null) {
-            $stat = new StatisticalGarage();
-            $stat->setName($name);
+            $entity = new StatisticalGarage();
+            $entity->setName($name);
 
-            return $stat;
+            return $entity;
         }
 
         return $q;

@@ -1,0 +1,45 @@
+/* Slider No-UI */
+
+.slider-wrapper {
+    margin-bottom: calc(var(--ten) * 2.6);
+    padding: 0.5rem 0.5rem 1rem;
+}
+/* Barre after */
+.box-body .slider-wrapper .noUi-target {
+    height: 8px;
+    background: var(--red-950);
+}
+
+/* Barre before */
+.box-body .slider-wrapper .noUi-connect {
+    background-color: var(--green-700);
+}
+
+/* Boite */
+.noUi-handle {
+    width: 32px !important;
+    height: 28px !important;
+    right: -12px !important;
+    top: -12px !important;
+}
+.noUi-handle::before, .noUi-handle::after {
+    display: none;
+}
+.noUi-handle .noUi-touch-area {
+    background-color: #B8975A !important;
+}
+
+.noUi-handle .noUi-tooltip {
+    padding: 2px !important;
+    background-color: #B8975A !important;
+    color: var(--bs-white);
+    font-weight: 800 !important;
+    line-height: 1rem !important;
+}
+
+/* Label */
+article .box-body .slider-wrapper label {
+    display: block;
+    color: var(--box-muted);
+    text-align: right;
+}

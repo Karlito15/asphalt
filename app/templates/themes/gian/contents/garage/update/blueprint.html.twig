@@ -1,0 +1,51 @@
+
+<section class="{{ BackgroundColor }} mt-3 p-3" id="blueprint" style="--column:{{ entity.stars }};">
+    <twig:UpdateBlueprint
+        title="{{ form.blueprint.star1.vars.label }}"
+        target="{{ entity.settingBlueprint.star1 }}"
+        value="{{ form.blueprint.star1.vars.value }}"
+        entity="{{ entity }}"
+        formulaire="{{ form.blueprint.star1.vars.form }}"
+    />
+    <twig:UpdateBlueprint
+        title="{{ form.blueprint.star2.vars.label }}"
+        target="{{ entity.settingBlueprint.star2 }}"
+        value="{{ form.blueprint.star2.vars.value }}"
+        entity="{{ entity }}"
+        formulaire="{{ form.blueprint.star2.vars.form }}"
+    />
+    <twig:UpdateBlueprint
+        title="{{ form.blueprint.star3.vars.label }}"
+        target="{{ entity.settingBlueprint.star3 }}"
+        value="{{ form.blueprint.star3.vars.value }}"
+        entity="{{ entity }}"
+        formulaire="{{ form.blueprint.star3.vars.form }}"
+    />
+    {% if entity.stars >= 4 %}
+    <twig:UpdateBlueprint
+        title="{{ form.blueprint.star4.vars.label }}"
+        target="{{ entity.settingBlueprint.star4 }}"
+        value="{{ form.blueprint.star4.vars.value }}"
+        entity="{{ entity }}"
+        formulaire="{{ form.blueprint.star4.vars.form }}"
+    />
+    {% endif %}
+    {% if entity.stars >= 5 %}
+    <twig:UpdateBlueprint
+        title="{{ form.blueprint.star5.vars.label }}"
+        target="{{ entity.settingBlueprint.star5 }}"
+        value="{{ form.blueprint.star5.vars.value }}"
+        entity="{{ entity }}"
+        formulaire="{{ form.blueprint.star5.vars.form }}"
+    />
+    {% endif %}
+    {% if entity.stars >= 6 %}
+    <twig:UpdateBlueprint
+        title="{{ form.blueprint.star6.vars.label }}"
+        target="{{ entity.settingBlueprint.star6 }}"
+        value="{{ form.blueprint.star6.vars.value }}"
+        entity="{{ entity }}"
+        formulaire="{{ form.blueprint.star6.vars.form }}"
+    />
+    {% endif %}
+</section>

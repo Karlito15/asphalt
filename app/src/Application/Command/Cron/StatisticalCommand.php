@@ -49,7 +49,7 @@ class StatisticalCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         ### Init variables
-        $io = new SymfonyStyle($input, $output);
+        $io         = new SymfonyStyle($input, $output);
         $manager    = $this->entityManager;
         $dispatcher = $this->dispatcher;
 

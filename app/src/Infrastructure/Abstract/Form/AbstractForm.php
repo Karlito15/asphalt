@@ -22,7 +22,7 @@ abstract class AbstractForm extends AbstractType
     public static function labelClass(): array
     {
         return [
-            'class' => 'fw-bolder',
+            'class' => 'fw-light',
         ];
     }
 
@@ -31,7 +31,17 @@ abstract class AbstractForm extends AbstractType
      */
     public static function attrClass(): string
     {
-        return 'fw-bolder';
+        return '';
+    }
+
+    /**
+     * @return array
+     */
+    public static function labelAttrStat(): array
+    {
+        return [
+            'class'     => 'fw-light text-center',
+        ];
     }
 
     /**
@@ -40,8 +50,9 @@ abstract class AbstractForm extends AbstractType
     public static function attrClassStat(): array
     {
         return [
-            'autocomplete' => 'off',
-            'class'        => 'form-control-plaintext form-control-sm text-end',
+            'class'     => 'poppins-bold fs-4 text-center',
+            'min'       => 0,
+            'inputmode' => 'decimal',
         ];
     }
 
@@ -51,7 +62,7 @@ abstract class AbstractForm extends AbstractType
      */
     public static function star(int $number = 0): string
     {
-        $star = '<i class="fa-solid fa-star fa-1x text-warning"></i>';
+        $star = '<i class="fa-solid fa-star text-warning"></i>';
 
         return match ($number) {
             1 => $star,
@@ -60,7 +71,7 @@ abstract class AbstractForm extends AbstractType
             4 => $star . $star . $star . $star,
             5 => $star . $star . $star . $star . $star,
             6 => $star . $star . $star . $star . $star . $star,
-            default => 'form.star.empty',
+            default => '<i class="fa-regular fa-star text-white"></i>',
         };
     }
 }

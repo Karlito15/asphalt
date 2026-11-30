@@ -1,0 +1,201 @@
+
+<section class="{{ BackgroundColor }} mt-3">
+    <header class="text-end pt-3 px-3">
+        <h3>
+            {{ 'text.cost'|trans|plural|upper }}&nbsp;<i class="fa-solid fa-sack-dollar"></i>
+        </h3>
+    </header>
+    <main class="container-fluid">
+        <div class="table-lux-wrap">
+            <table class="table-lux fira-code-bold">
+                <thead>
+                <tr>
+                    <th class="w-25 text-start">{{ 'text.level'|trans }}</th>
+                    <th class="w-25 text-end bg-success-subtle">{{ 'text.price.paid'|trans }}</th>
+                    <th class="w-25 text-end bg-danger-subtle">{{ 'text.price.due'|trans }}</th>
+                    <th class="w-25 text-end bg-warning-subtle">{{ 'text.price.amount'|trans }}</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <th class="w-25 text-start">{{ 'text.upgrade'|trans|plural }}</th>
+                    <th class="w-25 text-end bg-success-subtle">{{ _self.subTotalUpgrade(entity.paid) }}</th>
+                    <th class="w-25 text-end bg-danger-subtle">{{ _self.subTotalUpgrade(entity.due) }}</th>
+                    <th class="w-25 text-end bg-warning-subtle">{{ _self.subTotalUpgrade(entity.amount) }}</th>
+                </tr>
+                <tr>
+                    <th class="w-25 text-start">{{ 'text.import'|trans|plural }}</th>
+                    <th class="w-25 text-end bg-success-subtle">{{ _self.subTotalImport(entity.paid) }}</th>
+                    <th class="w-25 text-end bg-danger-subtle">{{ _self.subTotalImport(entity.due) }}</th>
+                    <th class="w-25 text-end bg-warning-subtle">{{ _self.subTotalImport(entity.amount) }}</th>
+                </tr>
+                <tr>
+                    <th class="w-25 text-start">{{ 'text.total'|trans }}</th>
+                    <th class="w-25 text-end bg-success-subtle">{{ _self.total(entity.paid) }}</th>
+                    <th class="w-25 text-end bg-danger-subtle">{{ _self.total(entity.due) }}</th>
+                    <th class="w-25 text-end bg-warning-subtle">{{ _self.total(entity.amount) }}</th>
+                </tr>
+                </tbody>
+            </table>
+
+            <table class="table-lux fira-code-bold">
+                <thead>
+                <tr>
+                    <th class="text-start">{{ 'text.level'|trans }}</th>
+                    <th class="text-end">{{ 'text.unit-price'|trans }}</th>
+                    <th class="text-end bg-success-subtle">{{ 'text.price.paid'|trans }}</th>
+                    <th class="text-end bg-danger-subtle">{{ 'text.price.due'|trans }}</th>
+                    <th class="text-end bg-warning-subtle">{{ 'text.price.amount'|trans }}</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="text-start">{{ 'text.level01'|trans }}</td>
+                    <td class="text-end">{{ entity.settingUnitPrice.level01|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-success-subtle">{{ entity.paid.level01|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-danger-subtle">{{ entity.due.level01|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-warning-subtle">{{ entity.amount.level01|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level02'|trans }}</td>
+                    <td class="text-end">{{ entity.settingUnitPrice.level02|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-success-subtle">{{ entity.paid.level02|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-danger-subtle">{{ entity.due.level02|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-warning-subtle">{{ entity.amount.level02|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level03'|trans }}</td>
+                    <td class="text-end">{{ entity.settingUnitPrice.level03|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-success-subtle">{{ entity.paid.level03|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-danger-subtle">{{ entity.due.level03|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-warning-subtle">{{ entity.amount.level03|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level04'|trans }}</td>
+                    <td class="text-end">{{ entity.settingUnitPrice.level04|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-success-subtle">{{ entity.paid.level04|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-danger-subtle">{{ entity.due.level04|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-warning-subtle">{{ entity.amount.level04|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level05'|trans }}</td>
+                    <td class="text-end">{{ entity.settingUnitPrice.level05|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-success-subtle">{{ entity.paid.level05|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-danger-subtle">{{ entity.due.level05|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-warning-subtle">{{ entity.amount.level05|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level06'|trans }}</td>
+                    <td class="text-end">{{ entity.settingUnitPrice.level06|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-success-subtle">{{ entity.paid.level06|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-danger-subtle">{{ entity.due.level06|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-warning-subtle">{{ entity.amount.level06|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level07'|trans }}</td>
+                    <td class="text-end">{{ entity.settingUnitPrice.level07|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-success-subtle">{{ entity.paid.level07|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-danger-subtle">{{ entity.due.level07|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-warning-subtle">{{ entity.amount.level07|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level08'|trans }}</td>
+                    <td class="text-end">{{ entity.settingUnitPrice.level08|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-success-subtle">{{ entity.paid.level08|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-danger-subtle">{{ entity.due.level08|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-warning-subtle">{{ entity.amount.level08|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level09'|trans }}</td>
+                    <td class="text-end">{{ entity.settingUnitPrice.level09|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-success-subtle">{{ entity.paid.level09|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-danger-subtle">{{ entity.due.level09|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-warning-subtle">{{ entity.amount.level09|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level10'|trans }}</td>
+                    <td class="text-end">{{ entity.settingUnitPrice.level10|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-success-subtle">{{ entity.paid.level10|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-danger-subtle">{{ entity.due.level10|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-warning-subtle">{{ entity.amount.level10|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level11'|trans }}</td>
+                    <td class="text-end">{{ entity.settingUnitPrice.level11|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-success-subtle">{{ entity.paid.level11|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-danger-subtle">{{ entity.due.level11|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-warning-subtle">{{ entity.amount.level11|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level12'|trans }}</td>
+                    <td class="text-end">{{ entity.settingUnitPrice.level12|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-success-subtle">{{ entity.paid.level12|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-danger-subtle">{{ entity.due.level12|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-warning-subtle">{{ entity.amount.level12|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level13'|trans }}</td>
+                    <td class="text-end">{{ entity.settingUnitPrice.level13|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-success-subtle">{{ entity.paid.level13|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-danger-subtle">{{ entity.due.level13|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-warning-subtle">{{ entity.amount.level13|number_format('0', '', ' ') }}</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <table class="table-lux fira-code-bold">
+                <thead>
+                <tr>
+                    <th class="text-start">{{ 'text.level'|trans }}</th>
+                    <th class="text-end">{{ 'text.unit-price'|trans }}</th>
+                    <th class="text-end bg-success-subtle">{{ 'text.price.paid'|trans }}</th>
+                    <th class="text-end bg-danger-subtle">{{ 'text.price.due'|trans }}</th>
+                    <th class="text-end bg-warning-subtle">{{ 'text.price.amount'|trans }}</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="text-start">{{ 'text.common'|trans }}</td>
+                    <td class="text-end">{{ entity.settingUnitPrice.common|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-success-subtle">{{ entity.paid.common|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-danger-subtle">{{ entity.due.common|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-warning-subtle">{{ entity.amount.common|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.rare'|trans }}</td>
+                    <td class="text-end">{{ entity.settingUnitPrice.rare|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-success-subtle">{{ entity.paid.rare|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-danger-subtle">{{ entity.due.rare|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-warning-subtle">{{ entity.amount.rare|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.epic'|trans }}</td>
+                    <td class="text-end">{{ entity.settingUnitPrice.epic|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-success-subtle">{{ entity.paid.epic|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-danger-subtle">{{ entity.due.epic|number_format('0', '', ' ') }}</td>
+                    <td class="text-end bg-warning-subtle">{{ entity.amount.epic|number_format('0', '', ' ') }}</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</section>
+
+{% macro subTotalUpgrade(entity) %}
+    {{ (entity.level01 + entity.level02 + entity.level03 + entity.level04 +
+    entity.level05 + entity.level06 + entity.level07 + entity.level08 +
+    entity.level09 + entity.level10 + entity.level11 + entity.level12 +
+    entity.level13)|number_format('0', '', ' ') }}
+{% endmacro %}
+
+{% macro subTotalImport(entity) %}
+    {{ (entity.common + entity.rare + entity.epic)|number_format('0', '', ' ') }}
+{% endmacro %}
+
+{% macro total(entity) %}
+    {{ (entity.level01 + entity.level02 + entity.level03 + entity.level04 +
+    entity.level05 + entity.level06 + entity.level07 + entity.level08 +
+    entity.level09 + entity.level10 + entity.level11 + entity.level12 +
+    entity.level13 + entity.common + entity.rare + entity.epic)|number_format('0', '', ' ')
+ }}
+{% endmacro %}

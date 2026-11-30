@@ -1,44 +1,25 @@
 {% extends '@App/themes/gian/base.html.twig' %}
 
-{% block body %} class="layout-fixed sidebar-expand-lg bg-body-tertiary"{% endblock %}
+{% block header %}
+    {% include '@App/themes/gian/partials/header.html.twig' %}
+{% endblock %}
 
-{% block wrapper %}
-    {% block header %}
-        {% include '@App/themes/gian/partials/header.html.twig' %}
+{% block sidebar %}
+    {% include '@App/themes/gian/partials/sidebar.html.twig' %}
+{% endblock %}
+
+{% block container %}
+    {#begin::breadcrumb#}
+    {% block breadcrumb %}
+{#        {% include '@App/themes/gian/partials/breadcrumb.html.twig' %}#}
     {% endblock %}
+    {#::end::breadcrumb#}
 
-    {% block sidebar %}
-        {% include '@App/themes/gian/partials/sidebar.html.twig' %}
-    {% endblock %}
+    {#begin::content#}
+    {% block content %}{% endblock %}
+    {#::end::content#}
+{% endblock %}
 
-    {% block container %}
-    <!--begin::App Main-->
-    <main class="app-main bg-carbon-fiber">
-        <!--begin::App Content Header-->
-        <div class="app-content-header mx-3">
-        {% block breadcrumb %}
-            {% include '@App/themes/gian/partials/breadcrumb.html.twig' %}
-        {% endblock %}
-        </div>
-        <div class="app-content">
-            <!--begin::Container-->
-            <div class="container-fluid px-3">
-                {% block notification %}
-                    {% include '@App/themes/gian/partials/notification.html.twig' %}
-                {% endblock %}
-
-                <!--begin::Row-->
-                {% block content %}{% endblock %}
-                <!--end::Row-->
-            </div>
-            <!--end::Container-->
-        </div>
-        <!--end::App Content-->
-    </main>
-    <!--end::App Main-->
-    {% endblock %}
-
-    {% block footer %}
-        {% include '@App/themes/gian/partials/footer.html.twig' %}
-    {% endblock %}
+{% block footer %}
+    {% include '@App/themes/gian/partials/footer.html.twig' %}
 {% endblock %}

@@ -1,0 +1,24 @@
+// Color system
+
+// fusv-disable
+$nitro-100: tint-color($garage-nitro, 80%) !default;
+$nitro-200: tint-color($garage-nitro, 60%) !default;
+$nitro-300: tint-color($garage-nitro, 40%) !default;
+$nitro-400: tint-color($garage-nitro, 20%) !default;
+$nitro-500: $garage-nitro !default;
+$nitro-600: shade-color($garage-nitro, 20%) !default;
+$nitro-700: shade-color($garage-nitro, 40%) !default;
+$nitro-800: shade-color($garage-nitro, 60%) !default;
+$nitro-900: shade-color($garage-nitro, 80%) !default;
+
+$nitros: (
+  "nitro-100": $nitro-100,
+  "nitro-200": $nitro-200,
+  "nitro-300": $nitro-300,
+  "nitro-400": $nitro-400,
+  "nitro-500": $nitro-500,
+  "nitro-600": $nitro-600,
+  "nitro-700": $nitro-700,
+  "nitro-800": $nitro-800,
+  "nitro-900": $nitro-900
+) !default;

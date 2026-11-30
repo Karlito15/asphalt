@@ -6,7 +6,7 @@ namespace App\Domain\Form;
 
 use App\Domain\Entity\GarageUpgrade;
 use App\Infrastructure\Abstract\Form\AbstractForm;
-use Symfony\Component\Form\Extension\Core\Type\RangeType;
+use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -15,45 +15,45 @@ class GarageUpgradeType extends AbstractForm
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('speed', RangeType::class, [
+            ->add('speed', HiddenType::class, [
                 'attr'       => self::attrClassPrivate(),
-                'label'      => false, //'form.speed',
+                'label'      => 'text.speed', //false,
                 'label_attr' => self::labelClass(),
                 'required'   => false,
             ])
-            ->add('acceleration', RangeType::class, [
+            ->add('acceleration', HiddenType::class, [
                 'attr'       => self::attrClassPrivate(),
-                'label'      => false, //'form.acceleration',
+                'label'      => 'text.acceleration', //false,
                 'label_attr' => self::labelClass(),
                 'required'   => false,
             ])
-            ->add('handling', RangeType::class, [
+            ->add('handling', HiddenType::class, [
                 'attr'       => self::attrClassPrivate(),
-                'label'      => false, //'form.handling',
+                'label'      => 'text.handling', //false,
                 'label_attr' => self::labelClass(),
                 'required'   => false,
             ])
-            ->add('nitro', RangeType::class, [
+            ->add('nitro', HiddenType::class, [
                 'attr'       => self::attrClassPrivate(),
-                'label'      => false, //'form.nitro',
+                'label'      => 'text.nitro', //false,
                 'label_attr' => self::labelClass(),
                 'required'   => false,
             ])
-            ->add('common', RangeType::class, [
+            ->add('common', HiddenType::class, [
                 'attr'       => self::attrClassPrivate(36),
-                'label'      => false, //'form.common',
+                'label'      => 'text.common', //false,
                 'label_attr' => self::labelClass(),
                 'required'   => false,
             ])
-            ->add('rare', RangeType::class, [
+            ->add('rare', HiddenType::class, [
                 'attr'       => self::attrClassPrivate(20),
-                'label'      => false, //'form.rare',
+                'label'      => 'text.rare', //false,
                 'label_attr' => self::labelClass(),
                 'required'   => false,
             ])
-            ->add('epic', RangeType::class, [
+            ->add('epic', HiddenType::class, [
                 'attr'       => self::attrClassPrivate(16),
-                'label'      => false, //'form.epic',
+                'label'      => 'text.epic', //false,
                 'label_attr' => self::labelClass(),
                 'required'   => false,
             ])
@@ -65,7 +65,7 @@ class GarageUpgradeType extends AbstractForm
         $resolver->setDefaults([
             'data_class' => GarageUpgrade::class,
             'allow_extra_fields' => false,
-            'translation_domain' => 'forms',//messages
+            'translation_domain' => 'messages',
         ]);
     }
 

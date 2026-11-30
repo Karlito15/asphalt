@@ -1,0 +1,84 @@
+{% extends '@App/themes/gian/bases/full.html.twig' %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    {{ form_start(form) }}
+
+    <div class="form-error">
+        {{ form_errors(form.settingBrand) }}
+        {{ form_errors(form.settingClass) }}
+        {{ form_errors(form.stars) }}
+        {{ form_errors(form.model) }}
+        {{ form_errors(form.gameUpdate) }}
+        {{ form_errors(form) }}
+    </div>
+
+    <section class="section-to-upgrade bg-dark mt-3 py-3">
+
+        <header class="p-4 pt-0">
+            <h1 class="display-1 black-ops-one-regular text-garage-nitro text-end">{{ controller_name }}</h1>
+        </header>
+
+        <main class="px-4">
+            <div class="row row-cols-lg-3">
+                <div class="col">
+                    <div class="form-floating border border-white border-opacity-25 rounded-3">
+                        {{ form_widget(form.settingBrand) }}
+                        {{ form_label(form.settingBrand) }}
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-floating border border-white border-opacity-25 rounded-3">
+                        {{ form_widget(form.settingClass) }}
+                        {{ form_label(form.settingClass) }}
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-floating border border-white border-opacity-25 rounded-3">
+                        {{ form_widget(form.stars) }}
+                        {{ form_label(form.stars) }}
+                    </div>
+                </div>
+            </div>
+            <div class="my-3">&nbsp;</div>
+            <div class="row row-cols-lg-2 mt-3">
+                <div class="col">
+                    <div class="form-floating border border-white border-opacity-25 rounded-3">
+                        {{ form_widget(form.model) }}
+                        {{ form_label(form.model) }}
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-floating border border-white border-opacity-25 rounded-3">
+                        {{ form_widget(form.gameUpdate, {'attr': {'value': game_update_last}}) }}
+                        {{ form_label(form.gameUpdate) }}
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="mt-5 px-4">
+            <div class="input-group">
+                <a
+                    href="{{ path(links.index) }}"
+                    class="btn btn-outline-warning text-uppercase btn-lg fw-bolder rounded-start-1 w-25"
+                >
+                    {{ 'btn.back'|trans }}
+                </a>
+                <button
+                    type="submit"
+                    class="btn btn-outline-success text-uppercase btn-lg fw-bolder rounded-end-1 w-75"
+                >
+                    {{ 'btn.register'|trans }}
+                </button>
+            </div>
+        </footer>
+    </section>
+
+    {{ form_end(form) }}
+
+</div>
+
+{% endblock %}

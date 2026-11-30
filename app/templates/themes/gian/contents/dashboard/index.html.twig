@@ -1,0 +1,19 @@
+{% extends '@App/themes/gian/bases/full.html.twig' %}
+
+{% block content %}
+
+<main class="container-fluid row row-cols-lg-2 row-cols-sm-1">
+    <section class="col-lg-24 col-sm-36">
+        <h2 class="text-center text-bg-danger text-uppercase titillium-web-black opacity-50">{{ 'text.inventory'|trans }}</h2>
+        {{ include('@App/themes/gian/contents/dashboard/inventory/moneys.html.twig') }}
+        {{ include('@App/themes/gian/contents/dashboard/inventory/jokers.html.twig') }}
+        {{ include('@App/themes/gian/contents/dashboard/inventory/rares.html.twig') }}
+        {{ include('@App/themes/gian/contents/dashboard/inventory/commons.html.twig') }}
+    </section>
+    <section class="col-lg-12 col-sm-36">
+        <h2 class="text-center text-bg-danger text-uppercase titillium-web-black opacity-50">{{ 'text.stat'|trans }}</h2>
+        {{ include('@App/themes/gian/contents/dashboard/statistical/table.html.twig') }}
+    </section>
+</main>
+
+{% endblock %}

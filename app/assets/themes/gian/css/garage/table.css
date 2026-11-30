@@ -1,0 +1,127 @@
+/*** TABLE by Claude  ***/
+
+/* ---------- Conteneur ---------- */
+.table-lux-wrap {
+    /*max-width: 1000px;*/
+    margin: 0 auto;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.04);
+    background: linear-gradient(180deg, #131316 0%, #0b0b0e 100%);
+    overflow-x: auto;
+}
+
+/* ---------- Tableau ---------- */
+.table-lux {
+    width: 100%;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-weight: 300;
+    color: #b9b9c2;
+}
+
+.table-lux th,
+.table-lux td {
+    border: 0;
+    padding: 1.35rem 1.75rem;
+    background: transparent;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* En-tête */
+.table-lux thead th {
+    border-bottom: 1px solid rgba(201,169,97,.35);
+    color: #c9a961;
+    font-size: .68rem;
+    font-weight: 400;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    text-align: left;
+}
+
+/* Corps */
+.table-lux tbody td {
+    border-bottom: 1px solid rgba(255,255,255,.05);
+    font-size: .9rem;
+    letter-spacing: .06em;
+}
+
+.table-lux tbody tr {
+    transition: background .25s ease;
+}
+
+.table-lux tbody tr:hover td {
+    background: rgba(201,169,97,.04);
+}
+
+.table-lux .name {
+    color: #ececf1;
+    font-weight: 400;
+    letter-spacing: .12em;
+}
+
+.table-lux .num {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* ---------- Ligne récapitulatif ---------- */
+.table-lux tfoot td {
+    border-top: 1px solid rgba(201,169,97,.5);
+    background: rgba(201,169,97,.06);
+    font-size: .78rem;
+    color: #d9bf84;
+    font-weight: 400;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+}
+
+.table-lux tfoot td:first-child {
+    border-bottom-left-radius: 14px;
+}
+.table-lux tfoot td:last-child  {
+    border-bottom-right-radius: 14px;
+}
+
+/* ---------- Badges ---------- */
+.badge-lux {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .5rem 1.3rem;
+    border-radius: 999px;
+    border: 1px solid var(--bl-border);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 4px 14px rgba(0,0,0,.45);
+    background: linear-gradient(180deg, #17171b 0%, #0d0d10 100%);
+    color: var(--bl-text);
+    font-size: .68rem;
+    font-weight: 400;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.badge-lux::before {
+    content: "";
+    width: .45rem;
+    height: .45rem;
+    border-radius: 50%;
+    background: var(--bl-dot);
+    box-shadow: 0 0 8px var(--bl-glow);
+}
+
+.badge-lux--active {
+    --bl-border: rgba(201,169,97,.45);
+    --bl-text: #d9bf84;
+    --bl-dot: #c9a961;
+    --bl-glow: rgba(201,169,97,.8);
+}
+
+.badge-lux--inactive {
+    --bl-border: rgba(255,255,255,.08);
+    --bl-text: #6f6f78;
+    --bl-dot: #4a4a52;
+    --bl-glow: transparent;
+}

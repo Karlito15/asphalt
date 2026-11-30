@@ -21,9 +21,9 @@ class GarageGauntletType extends AbstractForm
                     'class'        => self::attrClass(),
                     'max'          => 9,
                     'min'          => 0,
-                    'placeholder'  => 'form.division',
+                    'placeholder'  => 'text.division',
                 ],
-                'label'         => 'form.division',
+                'label'         => 'text.division',
                 'label_attr'    => self::labelClass(),
                 'required'      => false,
                 'trim'          => true,
@@ -36,7 +36,7 @@ class GarageGauntletType extends AbstractForm
         $resolver->setDefaults([
             'data_class' => GarageGauntlet::class,
             'allow_extra_fields' => true,
-            'translation_domain' => 'forms',//messages
+            'translation_domain' => 'messages',
         ]);
     }
 }

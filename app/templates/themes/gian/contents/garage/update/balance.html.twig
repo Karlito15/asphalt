@@ -1,0 +1,200 @@
+
+{% set subTotalAmount = (balanceAmount.level01 + balanceAmount.level02 + balanceAmount.level03 + balanceAmount.level04 +
+    balanceAmount.level05 + balanceAmount.level06 + balanceAmount.level07 + balanceAmount.level08 +
+    balanceAmount.level09 + balanceAmount.level10 + balanceAmount.level11 + balanceAmount.level12 +
+    balanceAmount.level13)
+%}
+
+{% set subTotalDue = (balanceDue.level01 + balanceDue.level02 + balanceDue.level03 + balanceDue.level04 +
+    balanceDue.level05 + balanceDue.level06 + balanceDue.level07 + balanceDue.level08 +
+    balanceDue.level09 + balanceDue.level10 + balanceDue.level11 + balanceDue.level12 +
+    balanceDue.level13)
+%}
+
+{% set subTotalPaid = (balancePaid.level01 + balancePaid.level02 + balancePaid.level03 + balancePaid.level04 +
+    balancePaid.level05 + balancePaid.level06 + balancePaid.level07 + balancePaid.level08 +
+    balancePaid.level09 + balancePaid.level10 + balancePaid.level11 + balancePaid.level12 +
+    balancePaid.level13)
+%}
+
+{% set subTotalCommon = (balanceAmount.common + balanceAmount.rare + balanceAmount.epic) %}
+
+{% set subTotalRare = (balanceDue.common + balanceDue.rare + balanceDue.epic) %}
+
+{% set subTotalEpic = (balancePaid.common + balancePaid.rare + balancePaid.epic) %}
+
+<section class="{{ BackgroundColor }} mt-3">
+    <header class="text-end pt-3 p-3">
+        <h3 class="rubik-mono-one-regular text-white-50">
+            {{ 'text.balance'|trans|plural|upper }}&nbsp;<i class="fa-solid fa-gear"></i>
+        </h3>
+    </header>
+    <main class="container">
+        <div class="table-lux-wrap">
+            <table class="table-lux">
+                <tr>
+                    <th scope="col" class="text-start">{{ 'text.legend'|trans }}</th>
+                    <th scope="col" class="text-end">{{ 'text.unit-price'|trans }}</th>
+                    <th scope="col" class="text-end">{{ 'text.price.amount'|trans }}</th>
+                    <th scope="col" class="text-end">{{ 'text.price.due'|trans }}</th>
+                    <th scope="col" class="text-end">{{ 'text.price.paid'|trans }}</th>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.upgrade'|trans }}</td>
+                    <td class="text-end">&nbsp;</td>
+                    <td class="text-success-emphasis text-end">{{ subTotalAmount|number_format('0', '', ' ') }}</td>
+                    <td class="text-danger-emphasis text-end">{{ subTotalDue|number_format('0', '', ' ') }}</td>
+                    <td class="text-warning-emphasis text-end">{{ subTotalPaid|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.import'|trans }}</td>
+                    <td class="text-end">&nbsp;</td>
+                    <td class="text-success-emphasis text-end">{{ subTotalCommon|number_format('0', '', ' ') }}</td>
+                    <td class="text-danger-emphasis text-end">{{ subTotalRare|number_format('0', '', ' ') }}</td>
+                    <td class="text-warning-emphasis text-end">{{ subTotalEpic|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.total'|trans }}</td>
+                    <td class="text-end">&nbsp;</td>
+                    <td class="text-success-emphasis text-end">{{ (subTotalAmount + subTotalCommon)|number_format('0', '', ' ') }}</td>
+                    <td class="text-danger-emphasis text-end">{{ (subTotalDue + subTotalRare)|number_format('0', '', ' ') }}</td>
+                    <td class="text-warning-emphasis text-end">{{ (subTotalPaid + subTotalEpic)|number_format('0', '', ' ') }}</td>
+                </tr>
+            </table>
+        </div>
+        <div class="table-lux-wrap mt-3">
+            <table class="table-lux">
+                <tr>
+                    <th scope="col" class="text-start">{{ 'text.legend'|trans }}</th>
+                    <th scope="col" class="text-end">{{ 'text.unit-price'|trans }}</th>
+                    <th scope="col" class="text-end">{{ 'text.price.amount'|trans }}</th>
+                    <th scope="col" class="text-end">{{ 'text.price.due'|trans }}</th>
+                    <th scope="col" class="text-end">{{ 'text.price.paid'|trans }}</th>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level01'|trans }}</td>
+                    <td class="text-end">{{ (balanceAmount.level01 / 4)|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceAmount.level01|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceDue.level01|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balancePaid.level01|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level02'|trans }}</td>
+                    <td class="text-end">{{ (balanceAmount.level02 / 4)|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceAmount.level02|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceDue.level02|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balancePaid.level02|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level03'|trans }}</td>
+                    <td class="text-end">{{ (balanceAmount.level03 / 4)|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceAmount.level03|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceDue.level03|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balancePaid.level03|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level04'|trans }}</td>
+                    <td class="text-end">{{ (balanceAmount.level04 / 4)|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceAmount.level04|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceDue.level04|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balancePaid.level04|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level05'|trans }}</td>
+                    <td class="text-end">{{ (balanceAmount.level05 / 4)|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceAmount.level05|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceDue.level05|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balancePaid.level05|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level06'|trans }}</td>
+                    <td class="text-end">{{ (balanceAmount.level06 / 4)|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceAmount.level06|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceDue.level06|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balancePaid.level06|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level07'|trans }}</td>
+                    <td class="text-end">{{ (balanceAmount.level07 / 4)|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceAmount.level07|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceDue.level07|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balancePaid.level07|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level08'|trans }}</td>
+                    <td class="text-end">{{ (balanceAmount.level08 / 4)|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceAmount.level08|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceDue.level08|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balancePaid.level08|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level09'|trans }}</td>
+                    <td class="text-end">{{ (balanceAmount.level09 / 4)|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceAmount.level09|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceDue.level09|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balancePaid.level09|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level10'|trans }}</td>
+                    <td class="text-end">{{ (balanceAmount.level10 / 4)|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceAmount.level10|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceDue.level10|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balancePaid.level10|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level11'|trans }}</td>
+                    <td class="text-end">{{ (balanceAmount.level11 / 4)|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceAmount.level11|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceDue.level11|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balancePaid.level11|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level12'|trans }}</td>
+                    <td class="text-end">{{ (balanceAmount.level12 / 4)|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceAmount.level12|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceDue.level12|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balancePaid.level12|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.level13'|trans }}</td>
+                    <td class="text-end">{{ (balanceAmount.level13 / 4)|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceAmount.level13|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceDue.level13|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balancePaid.level13|number_format('0', '', ' ') }}</td>
+                </tr>
+            </table>
+        </div>
+        <div class="table-lux-wrap mt-3">
+            <table class="table-lux">
+                <tr>
+                    <th scope="col" class="text-start">{{ 'text.legend'|trans }}</th>
+                    <th scope="col" class="text-end">{{ 'text.unit-price'|trans }}</th>
+                    <th scope="col" class="text-end">{{ 'text.price.amount'|trans }}</th>
+                    <th scope="col" class="text-end">{{ 'text.price.due'|trans }}</th>
+                    <th scope="col" class="text-end">{{ 'text.price.paid'|trans }}</th>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.common'|trans }}</td>
+                    <td class="text-end">{{ (balanceAmount.common / entity.settingLevel.common)|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceAmount.common|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceDue.common|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balancePaid.common|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.rare'|trans }}</td>
+                    <td class="text-end">{{ (balanceAmount.rare / entity.settingLevel.rare)|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceAmount.rare|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceDue.rare|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balancePaid.rare|number_format('0', '', ' ') }}</td>
+                </tr>
+                <tr>
+                    <td class="text-start">{{ 'text.epic'|trans }}</td>
+                    <td class="text-end">{{ (balanceAmount.epic / entity.settingLevel.epic)|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceAmount.epic|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balanceDue.epic|number_format('0', '', ' ') }}</td>
+                    <td class="text-end">{{ balancePaid.epic|number_format('0', '', ' ') }}</td>
+                </tr>
+            </table>
+        </div>
+    </main>
+</section>

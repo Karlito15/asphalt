@@ -1,0 +1,49 @@
+
+<twig:UpdateStat
+    icon="{{ icons.speed }}"
+    title="{{ 'text.speed'|trans }}"
+    desc="Vitesse de pointe"
+    border="--bs-teal"
+    entityActual="{{ entity.statActual }}"
+    entityMax="{{ entity.statMax }}"
+    entityMin="{{ entity.statMin }}"
+    formMax="{{ form.statMax.speed }}"
+    formMin="{{ form.statMin.speed }}"
+    formActual="{{ form.statActual.speed }}"
+/>
+<twig:UpdateStat
+    icon="{{ icons.acceleration }}"
+    title="{{ 'text.acceleration'|trans }}"
+    desc="Réactivité au démarrage"
+    border="--bs-orange"
+    entityActual="{{ entity.statActual }}"
+    entityMax="{{ entity.statMax }}"
+    entityMin="{{ entity.statMin }}"
+    formMax="{{ form.statMax.acceleration }}"
+    formMin="{{ form.statMin.acceleration }}"
+    formActual="{{ form.statActual.acceleration }}"
+/>
+<twig:UpdateStat
+    icon="{{ icons.handling }}"
+    title="{{ 'text.handling'|trans }}"
+    desc="Tenue de route"
+    border="--bs-purple"
+    entityActual="{{ entity.statActual }}"
+    entityMax="{{ entity.statMax }}"
+    entityMin="{{ entity.statMin }}"
+    formMax="{{ form.statMax.handling }}"
+    formMin="{{ form.statMin.handling }}"
+    formActual="{{ form.statActual.handling }}"
+/>
+<twig:UpdateStat
+    icon="{{ icons.nitro }}"
+    title="{{ 'text.nitro'|trans }}"
+    desc="Accélération temporaire"
+    border="--bs-yellow"
+    entityActual="{{ entity.statActual }}"
+    entityMax="{{ entity.statMax }}"
+    entityMin="{{ entity.statMin }}"
+    formMax="{{ form.statMax.nitro }}"
+    formMin="{{ form.statMin.nitro }}"
+    formActual="{{ form.statActual.nitro }}"
+/>

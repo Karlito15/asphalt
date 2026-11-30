@@ -1,0 +1,33 @@
+
+<!--begin::money-->
+<div class="col"{# attributes #}>
+    <div class="small-box {{ this.bgColor() }}">
+        <!-- component HTML -->
+        <div class="inner p-2">
+            <h4>{{ this.title() }}</h4>
+        </div>
+        <span class="small-box-icon">{{ this.icon()|raw }}</span>
+        <div class="small-box-footer p-2">
+            <form action="" method="post" class="d-flex">
+            <label for="{{ this.label() }}" class="d-none"></label>
+            <input
+                id="{{ this.label() }}"
+                type="text"
+                name="{{ this.slug() }}"
+                class="form-control form-control-sm form-control-plaintext text-end black-ops-one-regular"
+                value="{{ this.value() }}"
+                placeholder="{{ this.label() }}"
+                autocomplete="off"
+                autocapitalize="none"
+                max=""
+                min="0"
+                tabindex="{{ this.position() }}"
+                hx-post="{# path('ajax.dashboard.inventory') #}"
+                hx-target="#flash-messages"
+                hx-trigger="change"
+            />
+            </form>
+        </div>
+    </div>
+</div>
+<!--::end::money-->

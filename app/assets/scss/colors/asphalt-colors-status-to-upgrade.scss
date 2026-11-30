@@ -1,0 +1,24 @@
+// Color system
+
+// fusv-disable
+$status-to-upgrade-100: tint-color($status-to-upgrade, 80%) !default;
+$status-to-upgrade-200: tint-color($status-to-upgrade, 60%) !default;
+$status-to-upgrade-300: tint-color($status-to-upgrade, 40%) !default;
+$status-to-upgrade-400: tint-color($status-to-upgrade, 20%) !default;
+$status-to-upgrade-500: $status-to-upgrade !default;
+$status-to-upgrade-600: shade-color($status-to-upgrade, 20%) !default;
+$status-to-upgrade-700: shade-color($status-to-upgrade, 40%) !default;
+$status-to-upgrade-800: shade-color($status-to-upgrade, 60%) !default;
+$status-to-upgrade-900: shade-color($status-to-upgrade, 80%) !default;
+
+$status-to-upgrades: (
+  "status-to-upgrade-100": $status-to-upgrade-100,
+  "status-to-upgrade-200": $status-to-upgrade-200,
+  "status-to-upgrade-300": $status-to-upgrade-300,
+  "status-to-upgrade-400": $status-to-upgrade-400,
+  "status-to-upgrade-500": $status-to-upgrade-500,
+  "status-to-upgrade-600": $status-to-upgrade-600,
+  "status-to-upgrade-700": $status-to-upgrade-700,
+  "status-to-upgrade-800": $status-to-upgrade-800,
+  "status-to-upgrade-900": $status-to-upgrade-900
+) !default;

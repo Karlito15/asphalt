@@ -1,0 +1,24 @@
+// Color system
+
+// fusv-disable
+$handling-100: tint-color($garage-handling, 80%) !default;
+$handling-200: tint-color($garage-handling, 60%) !default;
+$handling-300: tint-color($garage-handling, 40%) !default;
+$handling-400: tint-color($garage-handling, 20%) !default;
+$handling-500: $garage-handling !default;
+$handling-600: shade-color($garage-handling, 20%) !default;
+$handling-700: shade-color($garage-handling, 40%) !default;
+$handling-800: shade-color($garage-handling, 60%) !default;
+$handling-900: shade-color($garage-handling, 80%) !default;
+
+$handlings: (
+  "handling-100": $handling-100,
+  "handling-200": $handling-200,
+  "handling-300": $handling-300,
+  "handling-400": $handling-400,
+  "handling-500": $handling-500,
+  "handling-600": $handling-600,
+  "handling-700": $handling-700,
+  "handling-800": $handling-800,
+  "handling-900": $handling-900
+) !default;

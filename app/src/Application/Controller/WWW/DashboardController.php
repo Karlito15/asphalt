@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Application\Controller\WWW;
 
 use App\Domain\Repository\InventoryAppRepository;
-use App\Domain\Form\InventoryAppType;
 use App\Domain\Repository\StatisticalGarageRepository;
 use App\Infrastructure\Abstract\Controller\AbstractBaseController;
 use Symfony\Component\HttpFoundation\Request;
@@ -37,8 +36,9 @@ final class DashboardController extends AbstractBaseController
     public function index(
         Request $request,
         TranslatorInterface $translator,
-        InventoryAppRepository $repository,
+        InventoryAppRepository $inventory,
         StatisticalGarageRepository $statistical,
+
     ): Response
     {
         ### Variables
@@ -49,41 +49,22 @@ final class DashboardController extends AbstractBaseController
             ['label' => $title, 'route' => null, 'params' => []],
         ];
 
-        ### Création des formulaires
-        $moneys  = $repository->findByCategory('money');
-        foreach ($moneys as $item) {
-            $formMoneys[$item->getId()] = $this->createForm(InventoryAppType::class, $item)->handleRequest($request);
-        }
-
-        $jokers  = $repository->findByCategory('joker');
-        foreach ($jokers as $item) {
-            $formJokers[$item->getId()] = $this->createForm(InventoryAppType::class, $item)->handleRequest($request);
-        }
-
-        $rares   = $repository->findByCategory('rare');
-        foreach ($rares as $item) {
-            $formRares[$item->getId()] = $this->createForm(InventoryAppType::class, $item)->handleRequest($request);
-        }
-
-        $commons = $repository->findByCategory('common');
-        foreach ($commons as $item) {
-            $formCommons[$item->getId()] = $this->createForm(InventoryAppType::class, $item)->handleRequest($request);
-        }
-
         ### Flash
-        $this->addFlash(type: 'info', message: 'This is the Web App !');
+//        $this->addFlash(type: 'info', message: 'This is the Web App !');
 
-        return $this->render('@App/themes/lte/contents/dashboard/index.html.twig', [
+        return $this->render('@App/themes/gian/contents/dashboard/index.html.twig', [
             'breadcrumb'        => self::breadcrumb($breadcrumb),
             'controller_name'   => $title,
             'current_page'      => $request->attributes->get('_route'),
-            'container'         => 'container-fluid pt-4 px-4',
             'theme'             => 'dark',
             ### Forms
-            'moneys'            => $formMoneys,
-            'jokers'            => $formJokers,
-            'rares'             => $formRares,
-            'commons'           => $formCommons,
+            'credit'            => $inventory->findBySlug('credits'),
+            'token'             => $inventory->findBySlug('tokens'),
+            'epic'              => $inventory->findBySlug('epics'),
+            'overlock'          => $inventory->findBySlug('overlocks'),
+            'jokers'            => $inventory->findByCategory('joker'),
+            'rares'             => $inventory->findByCategory('rare'),
+            'commons'           => $inventory->findByCategory('common'),
             ### Stats
             'alls'              => $statistical->findOneBy(['slug' => 'garage-alls']),
             'blocks'            => $statistical->findOneBy(['slug' => 'garage-blocks']),

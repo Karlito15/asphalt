@@ -1,0 +1,24 @@
+
+<section class="{{ BackgroundColor }} mt-3">
+    <header class="text-end pt-3 px-3">
+        <h3>
+            {{ 'text.garage'|trans|plural|upper }}&nbsp;<i class="fa-solid fa-gear"></i>
+        </h3>
+    </header>
+    <main class="container-fluid">
+        <div class="row row-cols-lg-2">
+            <div class="col">
+                <div class="row">
+                    <label for="brand" class="col-6 col-form-label">{{ 'text.brand'|trans }}</label>
+                    <div class="col-30"><input type="text" id="brand" class="form-control-plaintext" value="{{ entity.settingBrand.name }}" readonly></div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="row">
+                    <label for="model" class="col-6 col-form-label">{{ 'text.model'|trans }}</label>
+                    <div class="col-30"><input type="text" id="model" class="form-control-plaintext" value="{{ entity.model }}" readonly></div>
+                </div>
+            </div>
+        </div>
+    </main>
+</section>

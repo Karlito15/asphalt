@@ -1,0 +1,34 @@
+
+	<h3 class="text-start text-uppercase titillium-web-black">
+		{{ 'text.coin'|trans|plural }}
+	</h3>
+	<div class="row row-cols-lg-4">
+        <twig:DashboardMoney
+            title="{{ 'text.credit'|trans|plural }}"
+            maxValue="{{ 999999999 }}"
+            icon="fa-solid fa-money-check-dollar"
+            bgColor="{{ 'warning' }}"
+            entity="{{ credit }}"
+        />
+        <twig:DashboardMoney
+            title="{{ 'text.token'|trans|plural }}"
+            maxValue="{{ 999999 }}"
+            icon="fa-solid fa-coins"
+            bgColor="{{ 'primary' }}"
+            entity="{{ token }}"
+        />
+        <twig:DashboardMoney
+            title="{{ 'text.epic'|trans|plural }}"
+            maxValue="{{ 999999 }}"
+            icon="fa-solid fa-money-bill-1"
+            bgColor="{{ 'danger' }}"
+            entity="{{ epic }}"
+        />
+        <twig:DashboardMoney
+            title="{{ 'text.overlock'|trans|plural }}"
+            maxValue="{{ 1000 }}"
+            icon="fa-solid fa-sack-dollar"
+            bgColor="{{ 'warning' }}"
+            entity="{{ overlock }}"
+        />
+	</div>

@@ -241,6 +241,50 @@ class GarageAppRepository extends ServiceEntityRepository
         return count($result);
     }
 
+    private const STATISTICALS_FIEDS = [
+        'all',
+        'unblock',
+        'block',
+        'gold',
+        'evo',
+        'full-blueprints',
+        'full-upgrades',
+        'full-imports',
+        'to-upgrade',
+        'to-gold'
+    ];
+
+    public function countByCategoryForStatus(string $statusField): array
+    {
+        if (!in_array($statusField, self::STATISTICALS_FIEDS, true)) {
+            throw new \InvalidArgumentException("Champ de statut invalide : $statusField");
+        }
+
+        $rows = $this->createQueryBuilder('g')
+//            ->select()
+            ### Join Setting Class
+            ->leftJoin('g.settingClass', 'settingClass')
+            ->addSelect('settingClass.value AS class, COUNT(g.id) AS somme')
+            ### Join Garage Status
+//            ->leftJoin('g.status', 'status')
+//            ->addSelect('status.unblock AS unblock')
+//            ->addSelect('status.gold AS gold')
+//            ->addSelect('status.evo AS evo')
+//            ->addSelect('status.toUpgrade AS to_upgrade')
+            ### Join Garage Status Control
+//            ->leftJoin('g.statusControl', 'status_control')
+//            ->addSelect('status_control.toGold AS to_gold')
+//            ->addSelect('status_control.fullBlueprint AS full_blueprint')
+//            ->addSelect('status_control.fullUpgrade AS full_upgrade')
+//            ->addSelect('status_control.fullImport AS full_import')
+            ->groupBy('settingClass.slug')
+            ->getQuery()
+            ->getResult()
+        ;
+        dd($rows);
+        return array_column($rows, 'somme', 'class');
+    }
+
     ### END::STATISTICAL
 
     ### PRIVATE METHODS
@@ -258,6 +302,7 @@ class GarageAppRepository extends ServiceEntityRepository
             ->leftJoin('g.status', 'status')
             ->addSelect('status.unblock AS status_unblock')
             ->addSelect('status.gold AS status_gold')
+            ->addSelect('status.evo AS status_evo')
             ->addSelect('status.toUpgrade AS status_to_upgrade')
             ### Join Garage Status Control
             ->leftJoin('g.statusControl', 'status_control')
@@ -265,9 +310,9 @@ class GarageAppRepository extends ServiceEntityRepository
             ->addSelect('status_control.toInstallUpgrade AS status_to_install_upgrade')
             ->addSelect('status_control.toInstallImport AS status_to_install_import')
             ->addSelect('status_control.fullBlueprint AS status_full_blueprint')
-            ->addSelect('status_control.fullUpgrade')
-            ->addSelect('status_control.fullImport')
-            ->addSelect('status_control.fullEvo')
+            ->addSelect('status_control.fullUpgrade AS status_full_upgrade')
+            ->addSelect('status_control.fullImport AS status_full_import')
+            ->addSelect('status_control.fullEvo AS status_full_evo')
             ### Join Setting Brand
             ->leftJoin('g.settingBrand', 'settingBrand')
             ->addSelect('settingBrand.name AS brand')

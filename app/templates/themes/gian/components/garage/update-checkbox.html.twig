@@ -1,0 +1,19 @@
+<div{{ attributes }}>
+    <!-- component HTML -->
+    {{ form_label(formulaire) }}
+    {{ form_widget(formulaire, {
+        'label_attr': {
+            'class': _self.color(formulaire.vars.data, formulaire.vars.name)
+        }
+    }) }}
+</div>
+
+{% macro color(value, name) %}
+    {% if (value is true) and (name == 'toUpgrade') %}
+        w-100 btn btn-outline-info
+    {% elseif value is true %}
+        w-100 btn btn-outline-success
+    {% else %}
+        w-100 btn btn-outline-danger
+    {% endif %}
+{% endmacro %}

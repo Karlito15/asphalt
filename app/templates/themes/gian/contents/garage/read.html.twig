@@ -1,0 +1,35 @@
+{% extends '@App/themes/gian/bases/full.html.twig' %}
+
+{% from "@App/themes/gian/contents/garage/_macros.html.twig" import BackgroundColor, TextColor %}
+{% set BackgroundColor, TextColor = BackgroundColor(entity.status)|u.toString|trim, TextColor(entity.status)|u.toString|trim %}
+
+{% block header %}
+    {% include '@App/themes/gian/partials/header-garage.html.twig' %}
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+    {# GARAGE #}
+    {% include('@App/themes/gian/contents/garage/read/garage.html.twig') with {'BackgroundColor': BackgroundColor, 'TextColor': TextColor} %}
+    {# CONFIGS #}
+    {% include('@App/themes/gian/contents/garage/read/configuration.html.twig') with {'BackgroundColor': BackgroundColor, 'TextColor': TextColor} %}
+    {# RANKS #}
+    {% include('@App/themes/gian/contents/garage/read/rank.html.twig') with {'BackgroundColor': BackgroundColor, 'TextColor': TextColor} %}
+    {# STATS #}
+    {% include('@App/themes/gian/contents/garage/read/stat.html.twig') with {'BackgroundColor': BackgroundColor, 'TextColor': TextColor} %}
+    {# BLUEPRINTS #}
+    {% include('@App/themes/gian/contents/garage/read/blueprint.html.twig') with {'BackgroundColor': BackgroundColor, 'TextColor': TextColor} %}
+    {# UPGRADES #}
+    {% include('@App/themes/gian/contents/garage/read/upgrade.html.twig') with {'BackgroundColor': BackgroundColor, 'TextColor': TextColor} %}
+    {# STATUS #}
+    {% include('@App/themes/gian/contents/garage/read/status.html.twig') with {'BackgroundColor': BackgroundColor, 'TextColor': TextColor} %}
+    {# BALANCES #}
+    {% include('@App/themes/gian/contents/garage/read/balance.html.twig') with {'BackgroundColor': BackgroundColor, 'TextColor': TextColor} %}
+{#        {% include('@App/themes/gian/contents/garage/update/balance.html.twig') with {'BackgroundColor': BackgroundColor, 'TextColor': TextColor} %}#}
+    {% include('@App/themes/gian/contents/garage/_button.html.twig') %}
+</div>
+
+{% endblock %}
+
+{% block body %}<body class="layout-fixed collapsed">{% endblock %}

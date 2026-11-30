@@ -143,7 +143,7 @@ class GarageStatusControlType extends AbstractType
             ])
             ->add('toInstallUpgrade', CheckboxType::class, [
                 'attr'          => self::attrClassPrivate(),
-                'label'         => 'text.upgrade',
+                'label'         => 'text.to.install.upgrade',
                 'label_attr'    => self::attrLabelPrivate(),
                 'required'      => false,
             ])
@@ -155,7 +155,7 @@ class GarageStatusControlType extends AbstractType
             ])
             ->add('toInstallImport', CheckboxType::class, [
                 'attr'          => self::attrClassPrivate(),
-                'label'         => 'text.import',
+                'label'         => 'text.to.install.import',
                 'label_attr'    => self::attrLabelPrivate(),
                 'required'      => false,
             ])

@@ -59,7 +59,7 @@ final class GarageController extends AbstractBaseController
         }
 
         ### Datas
-        return $this->render('@App/themes/lte/contents/search/garage.html.twig', [
+        return $this->render('@App/themes/gian/contents/search/garage.html.twig', [
             'breadcrumb'        => self::breadcrumb($breadcrumb),
             'links'             => self::$crud,
             'controller_name'   => $search . ' ' . $title,
@@ -67,7 +67,6 @@ final class GarageController extends AbstractBaseController
             'entities'          => $result,
             'form'              => $form->createView(),
             'count'             => count($result),
-            'container'         => 'container-fluid pt-4 px-4',
             'theme'             => 'dark',
         ]);
     }

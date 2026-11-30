@@ -168,5 +168,8 @@ final class GarageAppListener
         $this->statistical->countGarageToUpgradeByClass();
         $this->statistical->countGarageEvoByClass();
         $this->statistical->countGarageFullBlueprintByClass();
+        $this->statistical->countGarageFullUpgradeByClass();
+        $this->statistical->countGarageFullImportByClass();
+        $this->statistical->countGarageToGoldByClass();
     }
 }

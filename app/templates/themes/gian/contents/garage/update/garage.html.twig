@@ -1,0 +1,305 @@
+
+<section class="{{ BackgroundColor }} mt-3 py-3">
+    <main class="container-fluid pt-0">
+        <h4 class="black-ops-one-regular ps-4">{{ 'text.configuration'|trans }} : </h4>
+        <div class="row row-cols-lg-6 row-cols-sm-3">
+            <div class="col px-4">
+                <twig:UpdateCheckbox entity="{{ entity.status }}" formulaire="{{ form.status.toUpgrade}}" />
+            </div>
+            <div class="col px-4">
+                <twig:UpdateCheckbox entity="{{ entity.status }}" formulaire="{{ form.status.eventClass }}" />
+            </div>
+            <div class="col px-4">
+                <twig:UpdateCheckbox entity="{{ entity.status }}" formulaire="{{ form.status.evo }}" />
+            </div>
+        </div>
+    </main>
+
+    <main class="container-fluid pt-3">
+        <h4 class="black-ops-one-regular ps-4">{{ 'text.garage'|trans }} : </h4>
+        <div class="row row-cols-lg-7">
+            <div class="col">
+                <div class="form-floating">
+                    {{ form_widget(form.settingBrand) }}
+                    {{ form_label(form.settingBrand) }}
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-floating">
+                    {{ form_widget(form.model) }}
+                    {{ form_label(form.model) }}
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-floating">
+                    {{ form_widget(form.settingClass) }}
+                    {{ form_label(form.settingClass) }}
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-floating">
+                    {{ form_widget(form.stars) }}
+                    {{ form_label(form.stars) }}
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-floating">
+                    {{ form_widget(form.level) }}
+                    {{ form_label(form.level) }}
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-floating">
+                    {{ form_widget(form.epic) }}
+                    {{ form_label(form.epic) }}
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-floating">
+                    {{ form_widget(form.gameUpdate) }}
+                    {{ form_label(form.gameUpdate) }}
+                </div>
+            </div>
+        </div>
+        <div class="row row-cols-lg-4 mt-3">
+            <div class="col">
+                <div class="form-floating">
+                    {{ form_widget(form.settingLevel) }}
+                    {{ form_label(form.settingLevel) }}
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-floating">
+                    {{ form_widget(form.settingBlueprint) }}
+                    {{ form_label(form.settingBlueprint) }}
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-floating">
+                    {{ form_widget(form.settingUnitPrice) }}
+                    {{ form_label(form.settingUnitPrice) }}
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-floating">
+                    {{ form_widget(form.gauntlet.division) }}
+                    {{ form_label(form.gauntlet.division) }}
+                </div>
+            </div>
+        </div>
+        <div class="row row-cols-lg-6 mt-3">
+            <div class="col">
+                {{ form_label(form.evo) }}
+                <div class="input-group">
+                    {{ form_widget(form.evo) }}
+                    <input
+                        type="text"
+                        id="maxEvo"
+                        class="form-control text-center text-info"
+                        value="24"
+                        readonly
+                    />
+                    <label for="maxEvo"></label>
+                </div>
+            </div>
+            <div class="col">
+                {{ form_label(form.carOrder) }}
+                <div class="input-group">
+                    {{ form_widget(form.carOrder) }}
+                    <label for="maxCarOrder"></label>
+                    <input
+                        type="text"
+                        id="maxCarOrder"
+                        class="form-control text-center text-info"
+                        value="{{ entity.settingClass.carsNumber }}"
+                        readonly
+                    />
+                </div>
+            </div>
+            <div class="col">
+                <label class="fw-bolder form-label required" for="statOrder">{{ 'text.order.stat'|trans }}</label>
+                <div class="input-group">
+                    <input
+                        type="number"
+                        id="statOrder"
+                        name="statOrder"
+                        autocomplete="off"
+                        class="text-center form-control"
+                        placeholder="{{ 'text.order.stat'|trans }}"
+                        value="{{ entity.statOrder }}"
+                        aria-label="{{ 'text.order.stat'|trans }}"
+                    >
+                    <label for="maxCarOrder"></label>
+                    <input
+                        type="text"
+                        id="maxCarOrder"
+                        class="form-control text-center text-info"
+                        value="{{ entity.settingClass.carsNumber }}"
+                        readonly
+                    />
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main class="container-fluid pt-3">
+        <h4 class="black-ops-one-regular ps-4 mt-3">{{ 'text.status'|trans }} : </h4>
+        <div class="row row-cols-lg-6 row-cols-sm-3 row-gap-sm-3">
+            <twig:UpdateBadge
+                value="{{ entity.status.unblock }}"
+                label="{{ 'text.unblock'|trans }}"
+                icon="{{ entity.status.unblock == true ? 'fa-solid fa-unlock' : 'fa-solid fa-lock' }}"
+            />
+            {% if entity.status.gold is defined and entity.status.gold is true %}
+            <twig:UpdateBadge
+                value="{{ entity.status.gold }}"
+                label="{{ 'text.gold'|trans }}"
+                icon="{{ entity.status.gold == true ? 'fa-solid fa-medal' : '' }}"
+            />
+            {% endif %}
+            {% if entity.status.gold is defined and entity.status.gold is null %}
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.toGold }}"
+                label="{{ 'text.to.gold'|trans }}"
+                icon="{{ entity.statusControl.toGold == true ? 'fa-solid fa-diamond' : '' }}"
+            />
+            {% endif %}
+        </div>
+
+        <h4 class="black-ops-one-regular ps-4 mt-3">{{ 'text.full.blueprint'|trans|plural }} : </h4>
+        <div class="row row-cols-lg-6 row-cols-sm-3 row-gap-sm-3">
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.fullStar1 }}"
+                label="{{ 'text.star1'|trans }}"
+                icon="{{ entity.statusControl.fullStar1 == true ? 'fa-solid fa-star' : 'fa-regular fa-star' }}"
+            />
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.fullStar2 }}"
+                label="{{ 'text.star2'|trans }}"
+                icon="{{ entity.statusControl.fullStar2 == true ? 'fa-solid fa-star' : 'fa-regular fa-star' }}"
+            />
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.fullStar3 }}"
+                label="{{ 'text.star3'|trans }}"
+                icon="{{ entity.statusControl.fullStar3 == true ? 'fa-solid fa-star' : 'fa-regular fa-star' }}"
+            />
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.fullStar4 }}"
+                label="{{ 'text.star4'|trans }}"
+                icon="{{ entity.statusControl.fullStar4 == true ? 'fa-solid fa-star' : 'fa-regular fa-star' }}"
+            />
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.fullStar5 }}"
+                label="{{ 'text.star5'|trans }}"
+                icon="{{ entity.statusControl.fullStar5 == true ? 'fa-solid fa-star' : 'fa-regular fa-star' }}"
+            />
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.fullStar6 }}"
+                label="{{ 'text.star6'|trans }}"
+                icon="{{ entity.statusControl.fullStar6 == true ? 'fa-solid fa-star' : 'fa-regular fa-star' }}"
+            />
+        </div>
+
+        <h4 class="black-ops-one-regular ps-4 mt-3">{{ 'text.full'|trans }} : </h4>
+        <div class="row row-cols-lg-7 row-cols-sm-4 row-gap-sm-3">
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.fullSpeed }}"
+                label="{{ 'text.speed'|trans }}"
+                icon="{{ entity.statusControl.fullSpeed == true ? 'fa-solid fa-diamond' : '' }}"
+            />
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.fullAcceleration }}"
+                label="{{ 'text.acceleration'|trans }}"
+                icon="{{ entity.statusControl.fullAcceleration == true ? 'fa-solid fa-diamond' : '' }}"
+            />
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.fullHandling }}"
+                label="{{ 'text.handling'|trans }}"
+                icon="{{ entity.statusControl.fullHandling == true ? 'fa-solid fa-screwdriver-wrench' : '' }}"
+            />
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.fullNitro }}"
+                label="{{ 'text.nitro'|trans }}"
+                icon="{{ entity.statusControl.fullNitro == true ? 'fa-solid fa-gear' : '' }}"
+            />
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.fullCommon }}"
+                label="{{ 'text.common'|trans }}"
+                icon="{{ entity.statusControl.fullCommon == true ? 'fa-solid fa-gear' : '' }}"
+            />
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.fullRare }}"
+                label="{{ 'text.rare'|trans }}"
+                icon="{{ entity.statusControl.fullRare == true ? 'fa-solid fa-gear' : '' }}"
+            />
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.fullEpic }}"
+                label="{{ 'text.epic'|trans }}"
+                icon="{{ entity.statusControl.fullEpic == true ? 'fa-solid fa-gear' : '' }}"
+            />
+        </div>
+        <div class="row row-cols-lg-2 row-cols-sm-2 mt-3">
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.fullUpgrade }}"
+                label="{{ 'text.upgrade'|trans }}"
+                icon="{{ entity.statusControl.fullUpgrade == true ? 'fa-solid fa-gear' : '' }}"
+            />
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.fullImport }}"
+                label="{{ 'text.import'|trans }}"
+                icon="{{ entity.statusControl.fullImport == true ? 'fa-solid fa-wrench' : '' }}"
+            />
+        </div>
+
+        <h4 class="black-ops-one-regular ps-4 mt-3">{{ 'text.to.install'|trans }} : </h4>
+        <div class="row row-cols-lg-7 row-cols-sm-4 row-gap-sm-3">
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.toInstallSpeed }}"
+                label="{{ 'text.speed'|trans }}"
+                icon="{{ entity.statusControl.toInstallSpeed == true ? 'fa-solid fa-diamond' : '' }}"
+            />
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.toInstallAcceleration }}"
+                label="{{ 'text.acceleration'|trans }}"
+                icon="{{ entity.statusControl.toInstallAcceleration == true ? 'fa-solid fa-diamond' : '' }}"
+            />
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.toInstallHandling }}"
+                label="{{ 'text.handling'|trans }}"
+                icon="{{ entity.statusControl.toInstallHandling == true ? 'fa-solid fa-diamond' : '' }}"
+            />
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.toInstallNitro }}"
+                label="{{ 'text.nitro'|trans }}"
+                icon="{{ entity.statusControl.toInstallNitro == true ? 'fa-solid fa-diamond' : '' }}"
+            />
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.toInstallCommon }}"
+                label="{{ 'text.common'|trans }}"
+                icon="{{ entity.statusControl.toInstallCommon == true ? 'fa-solid fa-diamond' : '' }}"
+            />
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.toInstallRare }}"
+                label="{{ 'text.rare'|trans }}"
+                icon="{{ entity.statusControl.toInstallRare == true ? 'fa-solid fa-diamond' : '' }}"
+            />
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.toInstallEpic }}"
+                label="{{ 'text.epic'|trans }}"
+                icon="{{ entity.statusControl.toInstallEpic == true ? 'fa-solid fa-diamond' : '' }}"
+            />
+        </div>
+        <div class="row row-cols-lg-2 row-cols-sm-2 mt-3">
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.toInstallUpgrade }}"
+                label="{{ 'text.upgrade'|trans }}"
+                icon="{{ entity.statusControl.toInstallUpgrade == true ? 'fa-solid fa-diamond' : '' }}"
+            />
+            <twig:UpdateBadge
+                value="{{ entity.statusControl.toInstallImport }}"
+                label="{{ 'text.import'|trans }}"
+                icon="{{ entity.statusControl.toInstallImport == true ? 'fa-solid fa-diamond' : '' }}"
+            />
+        </div>
+    </main>
+</section>

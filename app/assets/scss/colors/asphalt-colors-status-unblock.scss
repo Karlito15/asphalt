@@ -1,0 +1,24 @@
+// Color system
+
+// fusv-disable
+$status-unblock-100: tint-color($status-unblock, 80%) !default;
+$status-unblock-200: tint-color($status-unblock, 60%) !default;
+$status-unblock-300: tint-color($status-unblock, 40%) !default;
+$status-unblock-400: tint-color($status-unblock, 20%) !default;
+$status-unblock-500: $status-unblock !default;
+$status-unblock-600: shade-color($status-unblock, 20%) !default;
+$status-unblock-700: shade-color($status-unblock, 40%) !default;
+$status-unblock-800: shade-color($status-unblock, 60%) !default;
+$status-unblock-900: shade-color($status-unblock, 80%) !default;
+
+$status-unblocks: (
+  "status-unblock-100": $status-unblock-100,
+  "status-unblock-200": $status-unblock-200,
+  "status-unblock-300": $status-unblock-300,
+  "status-unblock-400": $status-unblock-400,
+  "status-unblock-500": $status-unblock-500,
+  "status-unblock-600": $status-unblock-600,
+  "status-unblock-700": $status-unblock-700,
+  "status-unblock-800": $status-unblock-800,
+  "status-unblock-900": $status-unblock-900
+) !default;

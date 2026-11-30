@@ -33,7 +33,7 @@ final class ReadController extends AbstractBaseController
         'delete' => 'app.garage.delete',
     ];
 
-    #[Route('/read/{id}/{slug}.php', name: 'read')]
+    #[Route(path: '/read/{id}/{slug}.php', name: 'read')]
     public function read(
         GarageApp $entity,
         Request $request,
@@ -52,13 +52,12 @@ final class ReadController extends AbstractBaseController
             ['label' => $current,   'route' => 'app.garage.read',     'params' => $params],
         ];
 
-        return $this->render('@App/themes/lte/contents/garage/read.html.twig', [
+        return $this->render('@App/themes/gian/contents/garage/read.html.twig', [
             'breadcrumb'        => self::breadcrumb($breadcrumb),
             'links'             => self::$crud,
             'controller_name'   => $title,
             'current_page'      => $request->attributes->get('_route'),
             'entity'            => $entity,
-            'container'         => 'container-fluid pt-4 px-4',
             'theme'             => 'dark',
         ]);
     }

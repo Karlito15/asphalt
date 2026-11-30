@@ -1,0 +1,60 @@
+{% set slidersUpgrade = {
+    speed:        { min: 0, max: entity.level, step: 1 },
+    acceleration: { min: 0, max: entity.level, step: 1 },
+    handling:     { min: 0, max: entity.level, step: 1 },
+    nitro:        { min: 0, max: entity.level, step: 1 },
+} %}
+
+<div class="col">
+    <article class="box box--accent-bottom">
+        <!-- component HTML -->
+        {# Header #}
+        <div class="box-header ">
+            <h4 class="mb-0">{{ 'text.upgrade'|trans|plural }}</h4>
+        </div>
+        {# Body #}
+        <div class="box-body">
+        {% for name, cfg in slidersUpgrade %}
+            <div class="slider-wrapper" data-slider data-min="{{ cfg.min }}" data-max="{{ cfg.max }}" data-step="{{ cfg.step }}">
+                {{ form_label(form.upgrade[name]) }}
+                <div class="slider-track"></div>
+                {{ form_widget(form.upgrade[name]) }}
+                {{ form_errors(form.upgrade[name]) }}
+            </div>
+        {% endfor %}
+        </div>
+        {# Footer #}
+        {#<div class="box-footer"></div>#}
+        <div class="validation" id="handling-error"></div>
+    </article>
+</div>
+
+{% set slidersImport = {
+    common:       { min: 0, max: entity.SettingLevel.common, step: 1 },
+    rare:         { min: 0, max: entity.SettingLevel.rare, step: 1 },
+    epic:         { min: 0, max: entity.SettingLevel.epic, step: 1 },
+} %}
+
+<div class="col">
+    <article class="box box--accent-bottom">
+        <!-- component HTML -->
+        {# Header #}
+        <div class="box-header ">
+            <h4 class="mb-0">{{ 'text.import'|trans|plural }}</h4>
+        </div>
+        {# Body #}
+        <div class="box-body">
+        {% for name, cfg in slidersImport %}
+            <div class="slider-wrapper" data-slider data-min="{{ cfg.min }}" data-max="{{ cfg.max }}" data-step="{{ cfg.step }}">
+                {{ form_label(form.upgrade[name]) }}
+                <div class="slider-track"></div>
+                {{ form_widget(form.upgrade[name]) }}
+                {{ form_errors(form.upgrade[name]) }}
+            </div>
+        {% endfor %}
+        </div>
+        {# Footer #}
+        {#<div class="box-footer"></div>#}
+        <div class="validation" id="handling-error"></div>
+    </article>
+</div>

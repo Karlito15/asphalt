@@ -24,61 +24,54 @@ class GarageAppCreateType extends AbstractForm
             ->add('model', TextType::class, [
                 'attr'          => [
                     'autocomplete'  => 'off',
-                    'class'         => self::attrClass(),
-                    'placeholder'   => 'form.model',
+                    'class'         => self::attrClassPrivate(),
+                    'placeholder'   => null,
                 ],
-                'label'         => 'form.model',
+                'label'         => 'text.model',
                 'required'      => true,
                 'trim'          => true,
             ])
             ->add('gameUpdate', IntegerType::class, [
                 'attr'      => [
                     'autocomplete'  => 'off',
-                    'class'         => self::attrClass(),
+                    'class'         => self::attrClassPrivate(),
                     'min'           => 1,
                 ],
-                'label'     => 'form.game.update',
+                'label'     => 'text.placeholder.update',
                 'required'  => true,
                 'trim'      => true,
             ])
             ->add('stars', ChoiceType::class, [
-                'attr'          => [
-                    'class' => self::attrClass(),
-                ],
+                'attr'          => self::attrSelectClassPrivate(),
                 'choices'       => [
                     'form.3' => 3,
                     'form.4' => 4,
                     'form.5' => 5,
                     'form.6' => 6,
                 ],
-                'label'         => 'form.stars',
-                'placeholder'   => 'form.stars',
+                'label'         => 'text.stars',
                 'required'      => true,
                 'trim'          => true,
             ])
             ### Settings
             ->add('settingBrand', EntityType::class, [
-                'attr'          => [
-                    'class' => self::attrClass(),
-                ],
+                'attr'          => self::attrSelectClassPrivate(),
                 // 'autocomplete'  => true,
                 'choice_label'  => 'name',
                 'class'         => SettingBrand::class,
                 'empty_data'    => null,
-                'label'         => 'form.brand',
-                'placeholder'   => 'form.brand',
+                'label'         => 'text.brand',
+                'placeholder'   => 'text.placeholder.brand',
                 'required'      => true,
                 'trim'          => true,
             ])
             ->add('settingClass', EntityType::class, [
-                'attr'          => [
-                    'class' => self::attrClass(),
-                ],
+                'attr'          => self::attrSelectClassPrivate(),
                 'choice_label'  => 'value',
                 'class'         => SettingClass::class,
                 'empty_data'    => null,
-                'label'         => 'form.class',
-                'placeholder'   => 'form.class',
+                'label'         => 'text.class',
+                'placeholder'   => 'text.placeholder.class',
                 'required'      => true,
                 'trim'          => true,
             ])
@@ -90,7 +83,27 @@ class GarageAppCreateType extends AbstractForm
         $resolver->setDefaults([
             'data_class' => GarageApp::class,
             'allow_extra_fields' => false,
-            'translation_domain' => 'forms',//messages
+            'translation_domain' => 'messages',
         ]);
+    }
+
+    /** PRIVATE METHODS */
+
+    /**
+     * @return string
+     */
+    private static function attrClassPrivate(): string
+    {
+        return 'poppins-bold fs-5 text-white-50';
+    }
+
+    /**
+     * @return array
+     */
+    private static function attrSelectClassPrivate(): array
+    {
+        return [
+            'class' => self::attrClassPrivate(),
+        ];
     }
 }

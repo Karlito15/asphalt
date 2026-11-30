@@ -1,0 +1,126 @@
+<div{# attributes #}>
+    <!-- component HTML -->
+{{ 'text.blueprint'|trans|plural }} {{ 'text.required'|trans }} : {{ this.required() }}
+{{ 'text.blueprint'|trans|plural }} {{ 'text.owned'|trans }} : {{ this.owned() }}
+{{ 'text.blueprint'|trans|plural }} {{ 'text.missing'|trans }} : {{ this.missed() }}
+{{ 'text.blueprint'|trans|plural }} {{ 'text.overall.progress'|trans }} : {{ this.globalProgress() }}%
+
+{% if entity.settingBlueprint.star1 == 'Key' %}
+    {% set star1 = 0 %}
+    {% set star2 = entity.blueprint.star2 %}
+    {% set star3 = entity.blueprint.star2 + entity.blueprint.star3 %}
+    {% set star4 = entity.blueprint.star2 + entity.blueprint.star3 + entity.blueprint.star4 %}
+    {% set star5 = entity.blueprint.star2 + entity.blueprint.star3 + entity.blueprint.star4 + entity.blueprint.star5 %}
+    {% set star6 = entity.blueprint.star2 + entity.blueprint.star3 + entity.blueprint.star4 + entity.blueprint.star5 + entity.blueprint.star6 %}
+{% else %}
+    {% set star1 = entity.blueprint.star1 %}
+    {% set star2 = entity.blueprint.star1 + entity.blueprint.star2 %}
+    {% set star3 = entity.blueprint.star1 + entity.blueprint.star2 + entity.blueprint.star3 %}
+    {% set star4 = entity.blueprint.star1 + entity.blueprint.star2 + entity.blueprint.star3 + entity.blueprint.star4 %}
+    {% set star5 = entity.blueprint.star1 + entity.blueprint.star2 + entity.blueprint.star3 + entity.blueprint.star4 + entity.blueprint.star5 %}
+    {% set star6 = entity.blueprint.star1 + entity.blueprint.star2 + entity.blueprint.star3 + entity.blueprint.star4 + entity.blueprint.star5 + entity.blueprint.star6 %}
+{% endif %}
+
+    <table class="table table-striped table-bordered">
+        <thead class="poppins-black">
+            <tr>
+                <th class="text-start">Legend</th>
+                <th class="text-end">{{ 'text.garage'|trans }}</th>
+                <th class="text-end">{{ 'text.garage'|trans }}</th>
+                <th class="text-end">{{ 'text.setting'|trans|plural }}</th>
+                <th class="text-end">{{ 'text.missing'|trans|plural }}</th>
+                <th class="text-end">{{ 'text.pack'|trans|plural }}</th>
+                <th class="text-end">{{ 'text.token'|trans|plural }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="text-start text-warning">
+                    <span class="d-block d-lg-none"><i class="fa-solid fa-1"></i><i class="{{ icons.star.full }}"></i></span>
+                    <span class="d-none d-lg-block"><i class="{{ icons.star.full }}"></i></span>
+                </td>
+                <td class="text-end">{{ entity.blueprint.star1 }}</td>
+                <td class="text-end">{{ star1 }}</td>
+                <td class="text-end">{{ entity.settingBlueprint.star1 }}</td>
+                <td class="text-end">{{ this.rest().0 }}</td>
+                <td class="text-end">{{ this.pack().0 }}</td>
+                <td class="text-end">{{ this.token().0|number_format }}</td>
+            </tr>
+            <tr>
+                <td class="text-start text-warning">
+                    <span class="d-block d-lg-none"><i class="fa-solid fa-2"></i><i class="{{ icons.star.full }}"></i></span>
+                    <span class="d-none d-lg-block">{% for i in 1..2 %}<i class="{{ icons.star.full }}"></i>{% endfor  %}</span>
+                </td>
+                <td class="text-end">{{ entity.blueprint.star2 }}</td>
+                <td class="text-end">{{ star2 }}</td>
+                <td class="text-end">{{ entity.settingBlueprint.star2 }}</td>
+                <td class="text-end">{{ this.rest().1 }}</td>
+                <td class="text-end">{{ this.pack().1 }}</td>
+                <td class="text-end">{{ this.token().1|number_format }}</td>
+            </tr>
+            <tr>
+                <td class="text-start text-warning">
+                    <span class="d-block d-lg-none"><i class="fa-solid fa-3"></i><i class="{{ icons.star.full }}"></i></span>
+                    <span class="d-none d-lg-block">{% for i in 1..3 %}<i class="{{ icons.star.full }}"></i>{% endfor  %}</span>
+                </td>
+                <td class="text-end">{{ entity.blueprint.star3 }}</td>
+                <td class="text-end">{{ star3 }}</td>
+                <td class="text-end">{{ entity.settingBlueprint.star3 }}</td>
+                <td class="text-end">{{ this.rest().2 }}</td>
+                <td class="text-end">{{ this.pack().2 }}</td>
+                <td class="text-end">{{ this.token().2|number_format }}</td>
+            </tr>
+            {% if entity.stars >= 4 %}
+            <tr>
+                <td class="text-start text-warning">
+                    <span class="d-block d-lg-none"><i class="fa-solid fa-4"></i><i class="{{ icons.star.full }}"></i></span>
+                    <span class="d-none d-lg-block">{% for i in 1..4 %}<i class="{{ icons.star.full }}"></i>{% endfor  %}</span>
+                </td>
+                <td class="text-end">{{ entity.blueprint.star4 }}</td>
+                <td class="text-end">{{ star4 }}</td>
+                <td class="text-end">{{ entity.settingBlueprint.star4 }}</td>
+                <td class="text-end">{{ this.rest().3 }}</td>
+                <td class="text-end">{{ this.pack().3 }}</td>
+                <td class="text-end">{{ this.token().3|number_format }}</td>
+            </tr>
+            {% endif %}
+            {% if entity.stars >= 5 %}
+            <tr>
+                <td class="text-start text-warning">
+                    <span class="d-block d-lg-none"><i class="fa-solid fa-5"></i><i class="{{ icons.star.full }}"></i></span>
+                    <span class="d-none d-lg-block">{% for i in 1..5 %}<i class="{{ icons.star.full }}"></i>{% endfor  %}</span>
+                </td>
+                <td class="text-end">{{ entity.blueprint.star5 }}</td>
+                <td class="text-end">{{ star5 }}</td>
+                <td class="text-end">{{ entity.settingBlueprint.star5 }}</td>
+                <td class="text-end">{{ this.rest().4 }}</td>
+                <td class="text-end">{{ this.pack().4 }}</td>
+                <td class="text-end">{{ this.token().4|number_format }}</td>
+            </tr>
+            {% endif %}
+            {% if entity.stars >= 6 %}
+            <tr>
+                <td class="text-start text-warning">
+                    <span class="d-block d-lg-none"><i class="fa-solid fa-6"></i><i class="{{ icons.star.full }}"></i></span>
+                    <span class="d-none d-lg-block">{% for i in 1..6 %}<i class="{{ icons.star.full }}"></i>{% endfor  %}</span>
+                </td>
+                <td class="text-end">{{ entity.blueprint.star6 }}</td>
+                <td class="text-end">{{ star6 }}</td>
+                <td class="text-end">{{ entity.settingBlueprint.star6 }}</td>
+                <td class="text-end">{{ this.rest().5 }}</td>
+                <td class="text-end">{{ this.pack().5 }}</td>
+                <td class="text-end">{{ this.token().5|number_format }}</td>
+            </tr>
+            {% endif %}
+            <tr>
+                <td class="text-start">{{ 'text.total'|trans }}</td>
+                <td class="text-end">{{ entity.blueprint.total }}</td>
+                <td class="text-end">{{ entity.blueprint.total }}</td>
+                <td class="text-end">{{ entity.settingBlueprint.total }}</td>
+                <td class="text-end">{{ this.rest().6 }}</td>
+                <td class="text-end">{{ this.pack().6 }}</td>
+                <td class="text-end">{{ this.token().6|number_format }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

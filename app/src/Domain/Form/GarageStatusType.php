@@ -15,33 +15,33 @@ class GarageStatusType extends AbstractForm
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('unblock', CheckboxType::class, [
-                'attr'          => self::attrClassPrivate(),
-                'label'         => 'form.unblock',
-                'label_attr'    => self::attrLabelPrivate(),
-                'required'      => false,
-            ])
-            ->add('gold', CheckboxType::class, [
-                'attr'          => self::attrClassPrivate(),
-                'label'         => 'form.gold',
-                'label_attr'    => self::attrLabelPrivate(),
-                'required'      => false,
-            ])
+//            ->add('unblock', CheckboxType::class, [
+//                'attr'          => self::attrClassPrivate(),
+//                'label'         => 'text.unblock',
+//                'label_attr'    => self::attrLabelPrivate(),
+//                'required'      => false,
+//            ])
+//            ->add('gold', CheckboxType::class, [
+//                'attr'          => self::attrClassPrivate(),
+//                'label'         => 'text.gold',
+//                'label_attr'    => self::attrLabelPrivate(),
+//                'required'      => false,
+//            ])
             ->add('toUpgrade', CheckboxType::class, [
                 'attr'          => self::attrClassPrivate(),
-                'label'         => 'form.to.upgrade',
+                'label'         => 'text.to.upgrade',
                 'label_attr'    => self::attrLabelPrivate(),
                 'required'      => false,
             ])
             ->add('evo', CheckboxType::class, [
                 'attr'          => self::attrClassPrivate(),
-                'label'         => 'form.evo',
+                'label'         => 'text.evo',
                 'label_attr'    => self::attrLabelPrivate(),
                 'required'      => false,
             ])
             ->add('eventClass', CheckboxType::class, [
                 'attr'          => self::attrClassPrivate(),
-                'label'         => 'form.event.class',
+                'label'         => 'text.event.class',
                 'label_attr'    => self::attrLabelPrivate(),
                 'required'      => false,
             ])
@@ -53,7 +53,7 @@ class GarageStatusType extends AbstractForm
         $resolver->setDefaults([
             'data_class' => GarageStatus::class,
             'allow_extra_fields' => false,
-            'translation_domain' => 'forms',
+            'translation_domain' => 'messages',
         ]);
     }
 

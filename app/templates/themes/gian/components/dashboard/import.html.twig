@@ -1,0 +1,38 @@
+
+{#<!--begin::import-->#}
+<div class="col"{# attributes #}>
+    <div class="info-box">
+        <div class="info-box-content">
+            <span class="info-box-text">
+                <form action="" method="post" class="d-flex">
+                    <label for="{{ this.label() }}" class="d-none"></label>
+                    <input
+                        id="{{ this.label() }}"
+                        type="text"
+                        name="{{ this.slug() }}"
+                        class="form-control form-control-plaintext text-start black-ops-one-regular"
+                        value="{{ this.value() }}"
+                        placeholder="{{ this.label() }}"
+                        autocomplete="off"
+                        autocapitalize="none"
+                        max=""
+                        min="0"
+                        maxlength="2"
+                        minlength="0"
+                        tabindex="{{ this.position() }}"
+                        hx-post="{# path('ajax.dashboard.inventory') #}"
+                        hx-target="#flash-messages"
+                        hx-trigger="change"
+                    />
+                </form>
+            </span>
+            <span class="info-box-number text-start">
+                {{ this.percent() }}<small>%</small>
+            </span>
+        </div>
+        <span class="info-box-icon text-bg-primary shadow-sm">
+            {{ this.icon()|raw }}
+        </span>
+    </div>
+</div>
+<!--::end::import-->

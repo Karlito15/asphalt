@@ -53,13 +53,12 @@ final class FilterController extends AbstractBaseController
         ### Letter Not Match
         $this->return404($match);
 
-        return $this->render('@App/themes/lte/contents/garage/index.html.twig', [
+        return $this->render('@App/themes/gian/contents/garage/index.html.twig', [
             'breadcrumb'        => self::breadcrumb($breadcrumb),
             'links'             => [],
             'controller_name'   => $title,
             'current_page'      => $request->attributes->get('_route'),
             'entities'          => $repository->getGaragePageFilter($query),
-            'container'         => 'container-fluid pt-4 px-4',
             'theme'             => 'dark',
         ]);
     }
@@ -86,13 +85,12 @@ final class FilterController extends AbstractBaseController
         ### Letter Not Match
         $this->return404($match);
 
-        return $this->render('@App/themes/lte/contents/garage/index.html.twig', [
+        return $this->render('@App/themes/gian/contents/garage/index.html.twig', [
             'breadcrumb'        => self::breadcrumb($breadcrumb),
             'links'             => [],
             'controller_name'   => $title,
             'current_page'      => $request->attributes->get('_route'),
             'entities'          => $repository->getGaragePageFilter($query),
-            'container'         => 'container-fluid pt-4 px-4',
             'theme'             => 'dark',
         ]);
     }
@@ -121,13 +119,12 @@ final class FilterController extends AbstractBaseController
         ### Letter Not Match
         $this->return404($match);
 
-        return $this->render('@App/themes/lte/contents/garage/index.html.twig', [
+        return $this->render('@App/themes/gian/contents/garage/index.html.twig', [
             'breadcrumb'        => self::breadcrumb($breadcrumb),
             'links'             => [],
             'controller_name'   => $title,
             'current_page'      => $request->attributes->get('_route'),
             'entities'          => $repository->getGaragePageFilter($query),
-            'container'         => 'container-fluid pt-4 px-4',
             'theme'             => 'dark',
         ]);
     }
@@ -155,13 +152,12 @@ final class FilterController extends AbstractBaseController
         ### Letter Not Match
         $this->return404($match);
 
-        return $this->render('@App/themes/lte/contents/garage/index.html.twig', [
+        return $this->render('@App/themes/gian/contents/garage/index.html.twig', [
             'breadcrumb'        => self::breadcrumb($breadcrumb),
             'links'             => [],
             'controller_name'   => $title,
             'current_page'      => $request->attributes->get('_route'),
             'entities'          => $repository->getGaragePageFilter($query),
-            'container'         => 'container-fluid pt-4 px-4',
             'theme'             => 'dark',
         ]);
     }
@@ -189,13 +185,12 @@ final class FilterController extends AbstractBaseController
         ### Letter Not Match
         $this->return404($match);
 
-        return $this->render('@App/themes/lte/contents/garage/index.html.twig', [
+        return $this->render('@App/themes/gian/contents/garage/index.html.twig', [
             'breadcrumb'        => self::breadcrumb($breadcrumb),
             'links'             => [],
             'controller_name'   => $title,
             'current_page'      => $request->attributes->get('_route'),
             'entities'          => $repository->getGaragePageFilter($query),
-            'container'         => 'container-fluid pt-4 px-4',
             'theme'             => 'dark',
         ]);
     }
@@ -223,13 +218,12 @@ final class FilterController extends AbstractBaseController
         ### Letter Not Match
         $this->return404($match);
 
-        return $this->render('@App/themes/lte/contents/garage/index.html.twig', [
+        return $this->render('@App/themes/gian/contents/garage/index.html.twig', [
             'breadcrumb'        => self::breadcrumb($breadcrumb),
             'links'             => [],
             'controller_name'   => $title,
             'current_page'      => $request->attributes->get('_route'),
             'entities'          => $repository->getGaragePageFilter($query),
-            'container'         => 'container-fluid pt-4 px-4',
             'theme'             => 'dark',
         ]);
     }
@@ -257,13 +251,12 @@ final class FilterController extends AbstractBaseController
         ### Letter Not Match
         $this->return404($match);
 
-        return $this->render('@App/themes/lte/contents/garage/index.html.twig', [
+        return $this->render('@App/themes/gian/contents/garage/index.html.twig', [
             'breadcrumb'        => self::breadcrumb($breadcrumb),
             'links'             => [],
             'controller_name'   => $title,
             'current_page'      => $request->attributes->get('_route'),
             'entities'          => $repository->getGaragePageFilter($query),
-            'container'         => 'container-fluid pt-4 px-4',
             'theme'             => 'dark',
         ]);
     }
@@ -291,13 +284,12 @@ final class FilterController extends AbstractBaseController
         ### Letter Not Match
         $this->return404($match);
 
-        return $this->render('@App/themes/lte/contents/garage/index.html.twig', [
+        return $this->render('@App/themes/gian/contents/garage/index.html.twig', [
             'breadcrumb'        => self::breadcrumb($breadcrumb),
             'links'             => [],
             'controller_name'   => $title,
             'current_page'      => $request->attributes->get('_route'),
             'entities'          => $repository->getGaragePageFilter($query),
-            'container'         => 'container-fluid pt-4 px-4',
             'theme'             => 'dark',
         ]);
     }
@@ -325,13 +317,12 @@ final class FilterController extends AbstractBaseController
         ### Letter Not Match
         $this->return404($match);
 
-        return $this->render('@App/themes/lte/contents/garage/index.html.twig', [
+        return $this->render('@App/themes/gian/contents/garage/index.html.twig', [
             'breadcrumb'        => self::breadcrumb($breadcrumb),
             'links'             => [],
             'controller_name'   => $title,
             'current_page'      => $request->attributes->get('_route'),
             'entities'          => $repository->getGaragePageFilter($query),
-            'container'         => 'container-fluid pt-4 px-4',
             'theme'             => 'dark',
         ]);
     }
@@ -360,13 +351,12 @@ final class FilterController extends AbstractBaseController
         ### Letter Not Match
         $this->return404($match);
 
-        return $this->render('@App/themes/lte/contents/garage/index.html.twig', [
+        return $this->render('@App/themes/gian/contents/garage/index.html.twig', [
             'breadcrumb'        => self::breadcrumb($breadcrumb),
             'links'             => [],
             'controller_name'   => $title,
             'current_page'      => $request->attributes->get('_route'),
             'entities'          => $repository->getGaragePageFilter($query),
-            'container'         => 'container-fluid pt-4 px-4',
             'theme'             => 'dark',
         ]);
     }
@@ -394,13 +384,12 @@ final class FilterController extends AbstractBaseController
         ### Letter Not Match
         $this->return404($match);
 
-        return $this->render('@App/themes/lte/contents/garage/index.html.twig', [
+        return $this->render('@App/themes/gian/contents/garage/index.html.twig', [
             'breadcrumb'        => self::breadcrumb($breadcrumb),
             'links'             => [],
             'controller_name'   => $title,
             'current_page'      => $request->attributes->get('_route'),
             'entities'          => $repository->getGaragePageFilter($query),
-            'container'         => 'container-fluid pt-4 px-4',
             'theme'             => 'dark',
         ]);
     }
@@ -429,13 +418,12 @@ final class FilterController extends AbstractBaseController
         ### Letter Not Match
         $this->return404($match);
 
-        return $this->render('@App/themes/lte/contents/garage/index.html.twig', [
+        return $this->render('@App/themes/gian/contents/garage/index.html.twig', [
             'breadcrumb'        => self::breadcrumb($breadcrumb),
             'links'             => [],
             'controller_name'   => $title,
             'current_page'      => $request->attributes->get('_route'),
             'entities'          => $repository->getGaragePageFilter($query),
-            'container'         => 'container-fluid pt-4 px-4',
             'theme'             => 'dark',
         ]);
     }

@@ -1,0 +1,136 @@
+:root{
+    --pink:#ff2e63;
+    --ink:#000;
+    --paper:#fff;
+    --bg:#000;
+    --text:#fff;
+    --muted:#ffffff80;
+    box-sizing:border-box;
+}
+
+@media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+        --bg:#000;
+        --text:#fff;
+    }
+}
+    /* ---------- Loader ---------- */
+#loader{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    display:grid;
+    place-items:center;
+    background:var(--bg);
+    color:var(--text);
+    transition:opacity .5s ease .45s, visibility 0s linear 1s;
+}
+.stack{
+    display:grid;
+    justify-items:center;
+    gap:1.6rem;
+    padding:1rem;
+}
+.shield{
+    width:min(38vw,150px);
+    height:auto;
+    overflow:visible;
+    filter:drop-shadow(0 0 0 transparent);
+}
+
+/* contour qui se dessine */
+.outline{
+    fill:none;
+    stroke:var(--pink);
+    stroke-width:3;
+    stroke-linejoin:round;
+    stroke-dasharray:200;
+    stroke-dashoffset:200;
+    animation:draw 1s cubic-bezier(.6,0,.2,1) forwards;
+}
+@keyframes draw{
+    to{
+        stroke-dashoffset:0;
+    }
+}
+
+/* remplissage = progression */
+#fill{
+    transform:translateY(100%);
+    transition:transform .35s ease-out;
+}
+.nine{
+    fill:var(--paper);
+    opacity:0;
+    animation:pop .5s ease-out .7s forwards;
+}
+@keyframes pop{
+    from{
+        opacity:0;
+        transform:scale(.7)
+    }
+    to{
+        opacity:1;
+        transform:scale(1)
+    }
+}
+.nine{
+    transform-origin:32px 32px;
+    transform-box:view-box;
+}
+.meter{
+    display:flex;
+    align-items:baseline;
+    gap:.15rem;
+    font-variant-numeric:tabular-nums;
+}
+#pct{
+    font-size:1.9rem;
+    font-weight:700;
+    letter-spacing:.02em;
+    min-width:2.2ch;
+    text-align:right;
+}
+.meter small{
+    font-size:.95rem;
+    color:var(--muted);
+}
+.hint{
+    margin:0;
+    font-size:.9rem;
+    color:var(--muted);
+}
+
+/* sortie : flash + zoom du bouclier, puis fondu */
+#loader.done .shield{
+    animation:exit .6s cubic-bezier(.7,0,.3,1) forwards;
+}
+#loader.done .meter, #loader.done .hint{
+    opacity:0;
+    transition:opacity .2s;
+}
+#loader.done{
+    opacity:0;
+    visibility:hidden;
+}
+@keyframes exit{
+    0%{ transform:scale(1); filter:drop-shadow(0 0 0 var(--pink)); }
+    35%{ transform:scale(1.12); filter:drop-shadow(0 0 22px var(--pink)); }
+    100%{ transform:scale(14); filter:drop-shadow(0 0 0 transparent); }
+}
+
+/* démo de la page derrière le loader */
+@media (prefers-reduced-motion: reduce){
+    .outline{
+        animation:none; stroke-dashoffset:0;
+    }
+    .nine{
+        animation:none; opacity:1;
+    }
+    #fill{
+        transition:none;
+    }
+    #loader.done .shield{
+        animation:none;
+    }
+}

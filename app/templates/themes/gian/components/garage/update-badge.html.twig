@@ -1,0 +1,6 @@
+<div class="col px-3"{{ attributes }}>
+    <!-- component HTML -->
+    <span class="w-100 badge-status {% if this.value() == true %}badge-status--active{% else %}badge-status--inactive{% endif %}">
+        {{ this.label()|default('') }}
+    </span>
+</div>

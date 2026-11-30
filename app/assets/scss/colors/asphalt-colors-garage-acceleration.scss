@@ -1,0 +1,24 @@
+// Color system
+
+// fusv-disable
+$acceleration-100: tint-color($garage-acceleration, 80%) !default;
+$acceleration-200: tint-color($garage-acceleration, 60%) !default;
+$acceleration-300: tint-color($garage-acceleration, 40%) !default;
+$acceleration-400: tint-color($garage-acceleration, 20%) !default;
+$acceleration-500: $garage-acceleration !default;
+$acceleration-600: shade-color($garage-acceleration, 20%) !default;
+$acceleration-700: shade-color($garage-acceleration, 40%) !default;
+$acceleration-800: shade-color($garage-acceleration, 60%) !default;
+$acceleration-900: shade-color($garage-acceleration, 80%) !default;
+
+$accelerations: (
+  "acceleration-100": $acceleration-100,
+  "acceleration-200": $acceleration-200,
+  "acceleration-300": $acceleration-300,
+  "acceleration-400": $acceleration-400,
+  "acceleration-500": $acceleration-500,
+  "acceleration-600": $acceleration-600,
+  "acceleration-700": $acceleration-700,
+  "acceleration-800": $acceleration-800,
+  "acceleration-900": $acceleration-900
+) !default;

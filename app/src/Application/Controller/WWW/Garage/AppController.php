@@ -46,13 +46,12 @@ final class AppController extends AbstractBaseController
             ['label' => $title,     'route' => 'app.dashboard.index', 'params' => []],
         ];
 
-        return $this->render('@App/themes/lte/contents/garage/index.html.twig', [
+        return $this->render('@App/themes/gian/contents/garage/index.html.twig', [
             'breadcrumb'        => self::breadcrumb($breadcrumb),
             'links'             => self::$crud,
             'controller_name'   => $title,
             'current_page'      => $request->attributes->get('_route'),
             'entities'          => $repository->findList(),
-            'container'         => 'container-fluid pt-4 px-4',
             'theme'             => 'dark',
         ]);
     }

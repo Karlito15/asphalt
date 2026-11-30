@@ -1,0 +1,91 @@
+{% extends '@App/themes/gian/contents/commons/page-index.html.twig' %}
+
+{% block table %}
+
+<table class="table" id="Garage">
+    <thead>
+    <tr>{# class="sticky-top"#}
+        <th class="text-center">&nbsp;</th>
+        <th class="text-center" data-sortable="true">{{ 'text.game.update'|trans }}</th>
+        <th class="text-center">{{ 'text.class'|trans }}</th>
+        <th class="text-center">{{ 'text.level'|trans }}</th>
+        <th class="text-center text-success">{{ 'text.unblock'|trans }}</th>
+        <th class="text-center text-warning">{{ 'text.gold'|trans }}</th>
+        <th class="text-center text-info">{{ 'text.blueprint'|trans }}</th>
+        <th class="text-center text-info">{{ 'text.upgrade'|trans }}</th>
+        <th class="text-center text-info">{{ 'text.import'|trans }}</th>
+        <th class="text-start" data-sortable="true">{{ 'text.brand'|trans }}</th>
+        <th class="text-start" data-sortable="true">{{ 'text.model'|trans }}</th>
+        <th class="text-end">{{ 'text.action'|trans }}</th>
+    </tr>
+    </thead>
+    <tbody>
+{% for item in entities %}
+    <tr>
+        <td class="py-0 align-middle text-center">{{ loop.index }}</td>
+        <td class="py-0 align-middle text-center">{{ item.gameUpdate }}</td>
+        <td class="py-0 align-middle text-center">{{ item.class_value }}</td>
+        <td class="py-0 align-middle text-center">{{ item.level|default(0) }}</td>
+        <td class="py-0 align-middle text-center"><twig:TableBoolean value="{{ item.status_unblock|default(false) }}" /></td>
+        <td class="py-0 align-middle text-center"><twig:TableBoolean value="{{ item.status_gold|default(false) }}" /></td>
+        <td class="py-0 align-middle text-center"><twig:TableBoolean value="{{ item.status_full_blueprint|default(false) }}" /></td>
+        <td class="py-0 align-middle text-center"><twig:TableBoolean value="{{ item.status_full_upgrade|default(false) }}" /></td>
+        <td class="py-0 align-middle text-center"><twig:TableBoolean value="{{ item.status_full_import|default(false) }}" /></td>
+        <td class="py-0 align-middle text-start">
+            <a
+                href="{{ path('app.garage.update', {id: item.id, slug: item.slug}) }}"
+                class="text-decoration-none {{ _self.color(item) }}"
+                target="_blank"
+            >
+                {{ item.brand|trim }}
+            </a>
+        </td>
+        <td class="py-0 align-middle text-start">
+            <a
+                href="{{ path('app.garage.update', {id: item.id, slug: item.slug}) }}"
+                class="text-decoration-none {{ _self.color(item) }}"
+                target="_blank"
+            >
+                {{ item.model|trim }}
+            </a>
+        </td>
+        <td class="py-0 align-middle text-end">
+            <div class="btn-group no-padding" role="group" aria-label="{{ 'text.action'|trans }}">
+                <a
+                    href="{{ path('app.garage.read', {'id': item.id, 'slug': item.slug}) }}"
+                    class="{{ classes.button.table }} btn-outline-warning"
+                    target="_blank"
+                >
+                    <span class="d-md-none d-lg-inline-block">{{ 'btn.read'|trans }}&nbsp;</span>
+                    <i class="fa-solid fa-file"></i>
+                </a>
+                <a
+                    href="{{ path('app.garage.update', {'id': item.id, 'slug': item.slug}) }}"
+                    class="{{ classes.button.table }} btn-outline-info"
+                    target="_blank"
+                >
+                    <i class="fa-solid fa-pencil"></i>
+                    <span class="d-md-none d-lg-inline-block">&nbsp;{{ 'btn.update'|trans }}</span>
+                </a>
+            </div>
+        </td>
+    </tr>
+    {% else %}
+        <twig:TableEmpty value="{{ 12 }}" />
+{% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
+
+{% macro color(entity) %}
+    {% if entity.status_unblock == true and entity.status_gold == true %}
+        text-warning
+    {% elseif entity.status_unblock == true %}
+        text-success
+    {% elseif entity.status_to_upgrade == true %}
+        text-info
+    {% else %}
+        text-danger
+    {% endif %}
+{% endmacro %}

@@ -12,12 +12,10 @@ parameters:
             empty:          'bg-danger-subtle text-center text-uppercase text-danger fw-bolder p-3'
         button:
             table:          'btn btn-sm rounded-3 py-1 m-0'
-            back:           'btn btn-outline-warning text-uppercase btn-lg fw-bolder rounded-start-5 w-25'
-            success:        'btn btn-outline-success text-uppercase btn-lg fw-bolder rounded-end-5 w-75'
             delete:         'btn btn-outline-danger text-uppercase'
     ### GAMES
     games:
-        pack_blueprint:     6
+        pack_blueprint:     3
         pack_price:         900
         evo_target:         24
     ### ICONS
@@ -26,22 +24,16 @@ parameters:
         acceleration:       🚀
         handling:           🎯
         nitro:              🔥
-        check:              'fa-solid fa-check'
-        xmark:              'fa-solid fa-xmark'
         rocket:             'fa-solid fa-rocket'        # Speed
         gauge:              'fa-solid fa-gauge-high'    # Acceleration
         gear:               'fa-solid fa-gear'          # Handling
         fire:               'fa-solid fa-fire'          # Nitro
+        check:              'fa-solid fa-check'
+        xmark:              'fa-solid fa-xmark'
         star:
             full:           'fa-solid fa-star'
             empty:          'fa-regular fa-star'
             half:           'fa-solid fa-star-half-stroke'
-        class:
-            d:              'fa-solid fa-d'
-            c:              'fa-solid fa-c'
-            b:              'fa-solid fa-b'
-            a:              'fa-solid fa-a'
-            s:              'fa-solid fa-s'
     ### FOLDERS
     folders.cache:          '%kernel.project_dir%/public/cache/'
 when@dev:

@@ -1,0 +1,13 @@
+
+<div class="list-group list-group-horizontal"{# attributes #}>
+    <!-- component HTML -->
+    {% for letter in this.list %}
+    <a
+        href="{{ path(this.path(), {'letter' : letter}) }}"
+        class="list-group-item fw-bold{% if app.request.attributes.get('letter') == letter%} active bg-secondary border-secondary{% endif %}"
+        {% if app.request.attributes.get('letter') == letter%} aria-current="true"{% endif %}
+    >
+        {{ 'text.class'|trans ~ ' ' ~ letter }}
+    </a>
+    {% endfor %}
+</div>

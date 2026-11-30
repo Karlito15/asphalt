@@ -1,0 +1,24 @@
+// Color system
+
+// fusv-disable
+$speed-100: tint-color($garage-speed, 80%) !default;
+$speed-200: tint-color($garage-speed, 60%) !default;
+$speed-300: tint-color($garage-speed, 40%) !default;
+$speed-400: tint-color($garage-speed, 20%) !default;
+$speed-500: $garage-speed !default;
+$speed-600: shade-color($garage-speed, 20%) !default;
+$speed-700: shade-color($garage-speed, 40%) !default;
+$speed-800: shade-color($garage-speed, 60%) !default;
+$speed-900: shade-color($garage-speed, 80%) !default;
+
+$speeds: (
+  "speed-100": $speed-100,
+  "speed-200": $speed-200,
+  "speed-300": $speed-300,
+  "speed-400": $speed-400,
+  "speed-500": $speed-500,
+  "speed-600": $speed-600,
+  "speed-700": $speed-700,
+  "speed-800": $speed-800,
+  "speed-900": $speed-900
+) !default;

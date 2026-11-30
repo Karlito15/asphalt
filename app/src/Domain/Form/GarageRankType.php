@@ -30,28 +30,28 @@ class GarageRankType extends AbstractForm
                 'required'   => false,
             ])
             ->add('star2', NumberType::class, [
-                'attr'       => self::attrClassPrivate(3000),
+                'attr'       => self::attrClassPrivate(),
                 'label'      => self::star(2),
                 'label_attr' => self::labelClass(),
                 'label_html' => true,
                 'required'   => false,
             ])
             ->add('star3', NumberType::class, [
-                'attr'       => self::attrClassPrivate(4000),
+                'attr'       => self::attrClassPrivate(),
                 'label'      => self::star(3),
                 'label_attr' => self::labelClass(),
                 'label_html' => true,
                 'required'   => false,
             ])
             ->add('star4', NumberType::class, [
-                'attr'       => self::attrClassPrivate(5000),
+                'attr'       => self::attrClassPrivate(),
                 'label'      => self::star(4),
                 'label_attr' => self::labelClass(),
                 'label_html' => true,
                 'required'   => false,
             ])
             ->add('star5', NumberType::class, [
-                'attr'       => self::attrClassPrivate(6000),
+                'attr'       => self::attrClassPrivate(),
                 'label'      => self::star(5),
                 'label_attr' => self::labelClass(),
                 'label_html' => true,
@@ -72,22 +72,20 @@ class GarageRankType extends AbstractForm
         $resolver->setDefaults([
             'data_class' => GarageRank::class,
             'allow_extra_fields' => false,
-            'translation_domain' => 'forms',
+            'translation_domain' => false, //'messages',
         ]);
     }
 
     /** PRIVATE METHODS */
 
     /**
-     * @param int $max
      * @return array
      */
-    private static function attrClassPrivate(int $max = 7000): array
+    private static function attrClassPrivate(): array
     {
         return [
             'autocomplete' => 'off',
-            'class'        => 'form-control-plaintext text-end pe-5',
-            'max'          => $max,
+            'class'        => 'form-control-plaintext poppins-bold fs-4 text-end',
             'min'          => 0,
         ];
     }

@@ -1,0 +1,45 @@
+{% extends '@App/themes/gian/bases/full.html.twig' %}
+
+{% from "@App/themes/gian/contents/garage/_macros.html.twig" import BackgroundColor, TextColor %}
+{% set BackgroundColor, TextColor = BackgroundColor(entity.status)|u.toString|trim, TextColor(entity.status)|u.toString|trim %}
+
+{% block header %}
+    {% include '@App/themes/gian/partials/header-garage.html.twig' %}
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+{{ form_start(form) }}
+    {# BLUEPRINTS#}
+    {% include('@App/themes/gian/contents/garage/update/blueprint.html.twig') with {'BackgroundColor': BackgroundColor, 'TextColor': TextColor} %}
+    {# UPGRADES & STATS #}
+    <section class="{{ BackgroundColor }} mt-3 p-3">
+        <div class="row">
+            {# Upgrades #}
+            <div class="col-18">
+                <div class="row row-cols-lg-2 row-cols-sm-1 row-gap-3">
+                    {% include('@App/themes/gian/contents/garage/update/upgrade.html.twig') %}
+                </div>
+            </div>
+            {# Stats #}
+            <div class="col-18">
+                <div class="row row-cols-lg-2 row-cols-sm-1 row-gap-3">
+                    {% include('@App/themes/gian/contents/garage/update/stat.html.twig') %}
+                </div>
+            </div>
+        </div>
+    </section>
+    {# RANKS #}
+    {% include('@App/themes/gian/contents/garage/update/rank.html.twig') with {'BackgroundColor': BackgroundColor, 'TextColor': TextColor} %}
+    {# GARAGE #}
+    {% include('@App/themes/gian/contents/garage/update/garage.html.twig') with {'BackgroundColor': BackgroundColor, 'TextColor': TextColor} %}
+    {# BUTTONS #}
+    {% include('@App/themes/gian/contents/garage/_button.html.twig') %}
+    {{ form_rest(form) }}
+{{ form_end(form) }}
+</div>
+
+{% endblock %}
+
+{% block body %}<body class="layout-fixed collapsed">{% endblock %}

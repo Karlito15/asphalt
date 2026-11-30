@@ -1,0 +1,113 @@
+
+<section class="{{ BackgroundColor }} mt-3">
+    <header class="text-end pt-3 px-3">
+        <h3>
+            {{ 'text.configuration'|trans|plural|upper }}&nbsp;<i class="fa-solid fa-gear"></i>
+        </h3>
+    </header>
+    <main class="container-fluid">
+        <div class="row row-cols-lg-4">
+            <div class="col">
+                <div class="row">
+                    <label for="stars" class="col-6 col-form-label">{{ 'text.stars'|trans }}</label>
+                    <div class="col-30"><input type="text" id="stars" class="form-control-plaintext" value="{{ entity.stars }}" readonly></div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="row">
+                    <label for="class" class="col-6 col-form-label">{{ 'text.class'|trans }}</label>
+                    <div class="col-30"><input type="text" id="class" class="form-control-plaintext" value="{{ entity.settingClass.value }}" readonly></div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="row">
+                    <label for="game.update" class="col-6 col-form-label">{{ 'text.game.update'|trans }}</label>
+                    <div class="col-30"><input type="text" id="game.update" class="form-control-plaintext" value="{{ entity.gameUpdate }}" readonly></div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="row">
+                    <label for="gauntlet" class="col-6 col-form-label">{{ 'text.gauntlet'|trans }}</label>
+                    <div class="col-30"><input type="text" id="gauntlet" class="form-control-plaintext" value="{{ entity.gauntlet.division }}" readonly></div>
+                </div>
+            </div>
+        </div>
+        <div class="row row-cols-lg-3">
+            <div class="col">
+                <div class="row">
+                    <label for="evo" class="col-6 col-form-label">{{ 'text.evo'|trans }}</label>
+                    <div class="col-30"><input type="text" id="evo" class="form-control-plaintext" value="{{ entity.evo }} / 24" readonly></div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="row">
+                    <label for="order.class" class="col-12 col-form-label">{{ 'text.order.class'|trans }}</label>
+                    <div class="col-24"><input type="text" id="order.class" class="form-control-plaintext" value="{{ entity.carOrder }} / {{ entity.settingClass.carsNumber }}"
+                                               readonly></div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="row">
+                    <label for="order.stat" class="col-12 col-form-label">{{ 'text.order.stat'|trans }}</label>
+                    <div class="col-24"><input type="text" id="order.stat" class="form-control-plaintext" value="{{ entity.statOrder }} / {{ entity.settingClass.carsNumber }}"
+                                               readonly></div>
+                </div>
+            </div>
+        </div>
+    </main>
+{#    <footer class="text-end pt-3 px-3">#}
+{#    {{ entity.settingLevel.level }}#}
+{#    {{ entity.settingBlueprint.slug }}#}
+{#    {{ entity.settingUnitPrice.slug }}#}
+{#        <twig:ReaderGroup#}
+{#            label="{{ 'text.level'|trans }}"#}
+{#            icon="fa-arrow-up-wide-short"#}
+{#            value="{{ entity.level }}"#}
+{#            max="{{ entity.settingLevel.level }}"#}
+{#        />#}
+
+{#        <twig:ReaderGroup#}
+{#            label="{{ 'text.epic'|trans }}"#}
+{#            icon="fa-crown"#}
+{#            value="{{ entity.epic }}"#}
+{#            max="{{ entity.settingLevel.epic }}"#}
+{#        />#}
+
+{#        <twig:ReaderGroup#}
+{#            label="{{ 'text.order.class'|trans }}"#}
+{#            icon="fa-arrow-up-a-z"#}
+{#            value="{{ entity.carOrder }}"#}
+{#            max="{{ entity.settingClass.carsNumber }}"#}
+{#        />#}
+
+{#        <twig:ReaderGroup#}
+{#            label="{{ 'text.order.stat'|trans }}"#}
+{#            icon="fa-arrow-up-1-9"#}
+{#            value="{{ entity.statOrder }}"#}
+{#            max="{{ entity.settingClass.carsNumber }}"#}
+{#        />#}
+{#        <div class="col">#}
+{#            <div class="info-box bg-transparent text-secondary">#}
+{#                <div class="info-box-content">#}
+{#                    <span class="info-box-text">{{ 'text.game.update'|trans }}</span>#}
+{#                    <span class="info-box-number text-light">#}
+{#                        {{ entity.gameUpdate  }}#}
+{#                    </span>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+
+{#        {% if entity.status.evo == true %}#}
+{#        <div class="col">#}
+{#            <div class="info-box bg-transparent text-secondary">#}
+{#                <div class="info-box-content">#}
+{#                    <span class="info-box-text">{{ 'text.evo'|trans }}</span>#}
+{#                    <span class="info-box-number text-light">#}
+{#                        {{ entity.evo  }} / 24#}
+{#                    </span>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#        {% endif %}#}
+{#    </footer>#}
+</section>
